@@ -4,8 +4,24 @@ class AppColors {
   AppColors._();
 
   // Brand Colors
-  static const Color primary = Color(0xFF32A4C8);
+  static const Color primary = Color(0xFF0891B2);
+  static const Color primaryTint = Color(0xFFE6F6FA);
+  static const Color darkInk = Color(0xFF0F2530);
+  static const Color splashDarkBlue = Color(0xFF0A1E38);
+  static const Color splashBlack = Color(0xFF000000);
+  static const Color errorAlert = Color(0xFFE5484D);
   static Color secondary = Color(0xFF1BBFDC);
+
+  static const Gradient splashBackgroundGradient = LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    stops: [0.0, 0.45, 1.0],
+    colors: [
+      splashDarkBlue,
+      darkInk,
+      splashBlack,
+    ],
+  );
 
 
   // Gradient Colors

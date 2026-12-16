@@ -12,23 +12,24 @@ class MyApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    AppSizes().init(context);
-
     final router = ref.watch(appRouterProvider);
 
-    return Sizer(
-      builder: (context, orientation, deviceType) {
-        return MaterialApp.router(
-          debugShowCheckedModeBanner: false,
-          themeMode: ThemeMode.system,
-          theme: ThemeHelper.getLightTheme().copyWith(
-            pageTransitionsTheme: PlatformUtils.fadePageTransitionsTheme,
-          ),
-          darkTheme: ThemeHelper.getDarkTheme().copyWith(
-            pageTransitionsTheme: PlatformUtils.fadePageTransitionsTheme,
-          ),
-          routeInformationParser: router.routeInformationParser,
-          routerDelegate: router.routerDelegate,
+    return MaterialApp.router(
+      debugShowCheckedModeBanner: false,
+      themeMode: ThemeMode.system,
+      theme: ThemeHelper.getLightTheme().copyWith(
+        pageTransitionsTheme: PlatformUtils.fadePageTransitionsTheme,
+      ),
+      darkTheme: ThemeHelper.getDarkTheme().copyWith(
+        pageTransitionsTheme: PlatformUtils.fadePageTransitionsTheme,
+      ),
+      routerConfig: router,
+      builder: (context, child) {
+        AppSizes().init(context);
+        return Sizer(
+          builder: (context, orientation, deviceType) {
+            return child ?? const SizedBox.shrink();
+          },
         );
       },
     );

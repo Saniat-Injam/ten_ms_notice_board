@@ -1,29 +1,31 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ten_ms_notice_board/core/common/screens/error_screen.dart';
+import 'package:ten_ms_notice_board/core/utils/constants/app_sizer.dart';
+import 'package:ten_ms_notice_board/features/notice_board/presentation/screens/notice_board_screen.dart';
+import 'package:ten_ms_notice_board/features/splash_screen/presentation/screens/splash_screen.dart';
 import 'package:ten_ms_notice_board/my_app.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
-
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
-
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
+  testWidgets('App starts on SplashScreen with logo and spinner, then navigates',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(const ProviderScope(child: MyApp()));
     await tester.pump();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.byType(SplashScreen), findsOneWidget);
+    expect(find.byType(Image), findsOneWidget);
+    expect(find.byType(SpinKitFadingCircle), findsOneWidget);
+    expect(find.byType(ErrorScreen), findsNothing);
+    expect(SizeUtils.scaleWidth, greaterThan(0));
+    expect(SizeUtils.scaleHeight, greaterThan(0));
+    expect(SizeUtils.radius, greaterThan(0));
+
+    await tester.pump(const Duration(milliseconds: 23000));
+    await tester.pump(const Duration(milliseconds: 500));
+
+    expect(find.byType(NoticeBoardScreen), findsOneWidget);
+    expect(find.byType(ErrorScreen), findsNothing);
   });
 }

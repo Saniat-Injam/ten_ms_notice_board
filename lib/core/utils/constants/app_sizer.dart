@@ -37,7 +37,8 @@ extension ResponsiveExtension on num {
 
 extension FormatExtension on double {
   double toFixed(int fractionDigits) => double.parse(toStringAsFixed(fractionDigits));
-  double nonZero({double defaultValue = 0.0}) => this > 0 ? this : defaultValue;
+  double nonZero({double defaultValue = 0.0}) =>
+      (this > 0 && isFinite) ? this : defaultValue;
   String toFormattedString({int fractionDigits = 2}) => toStringAsFixed(fractionDigits);
 }
 
@@ -75,16 +76,16 @@ class Sizer extends StatelessWidget {
 }
 
 class SizeUtils {
-  static late BoxConstraints boxConstraints;
-  static late Orientation orientation;
-  static late DeviceType deviceType;
-  static late double width;
-  static late double height;
-  static late double scaleWidth;
-  static late double scaleHeight;
-  static late double scaleText;
-  static late double radius;
-  static late EdgeInsets safeAreaPadding;
+  static BoxConstraints boxConstraints = const BoxConstraints();
+  static Orientation orientation = Orientation.portrait;
+  static DeviceType deviceType = DeviceType.mobile;
+  static double width = kFigmaDesignWidth;
+  static double height = kFigmaDesignHeight;
+  static double scaleWidth = 1.0;
+  static double scaleHeight = 1.0;
+  static double scaleText = 1.0;
+  static double radius = 1.0;
+  static EdgeInsets safeAreaPadding = EdgeInsets.zero;
   static bool minTextAdapt = false;
   static bool debugMode = false;
 
@@ -103,13 +104,10 @@ class SizeUtils {
       SizeUtils.minTextAdapt = minTextAdapt;
     }
 
-    if (orientation == Orientation.portrait) {
-      width = boxConstraints.maxWidth.nonZero(defaultValue: kFigmaDesignWidth);
-      height = boxConstraints.maxHeight.nonZero();
-    } else {
-      width = boxConstraints.maxHeight.nonZero(defaultValue: kFigmaDesignWidth);
-      height = boxConstraints.maxWidth.nonZero();
-    }
+    width = boxConstraints.maxWidth.nonZero(defaultValue: kFigmaDesignWidth);
+    height = boxConstraints.maxHeight.nonZero(
+      defaultValue: kFigmaDesignHeight,
+    );
     scaleWidth = width / kFigmaDesignWidth;
     scaleHeight = height / kFigmaDesignHeight;
     scaleText = SizeUtils.minTextAdapt

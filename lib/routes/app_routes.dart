@@ -29,8 +29,7 @@ class AppRoutes {
     routes: [
       GoRoute(
         path: splashScreen,
-        pageBuilder: (context, state) =>
-            const MaterialPage(child: SplashScreen()),
+        builder: (context, state) => const SplashScreen(),
       ),
       GoRoute(
         path: homeScreen,

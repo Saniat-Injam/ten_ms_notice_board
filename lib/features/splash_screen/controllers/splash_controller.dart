@@ -23,9 +23,9 @@ class SplashController extends _$SplashController {
 
   void navigateToNextScreen() {
     _navigationTimer?.cancel();
-    _navigationTimer = Timer(const Duration(milliseconds: 1500), () {
+    _navigationTimer = Timer(const Duration(milliseconds: 22500), () {
       if (!ref.mounted) return;
-      ref.read(appRouterProvider).go(AppRoutes.homeScreen);
+      ref.read(appRouterProvider).go(AppRoutes.noticeBoardScreen);
     });
   }
 }

@@ -45,7 +45,7 @@ dependencies:
   intl_phone_field: ^3.2.0
   loading_indicator: ^3.1.1
   freezed: ^4.0.3
-
+  device_preview: ^1.2.0
   # Pickers
   emoji_picker_flutter: ^4.4.0
 

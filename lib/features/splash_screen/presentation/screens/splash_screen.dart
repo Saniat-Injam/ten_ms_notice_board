@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 
-import '../../../../core/common/widgets/custom_text.dart';
+import '../../../../core/utils/constants/app_colors.dart';
 import '../../../../core/utils/constants/app_sizer.dart';
-import '../../../authentication/presentation/providers/login_provider.dart';
+import '../../../../core/utils/constants/logo_paths.dart';
 import '../providers/splash_provider.dart';
 
 class SplashScreen extends ConsumerWidget {
@@ -12,14 +13,38 @@ class SplashScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     ref.watch(splashControllerProvider);
-    ref.watch(loginControllerProvider);
+
     return Scaffold(
-      body: Padding(
-        padding: EdgeInsets.all(16.w),
-        child: Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [CustomText(text: 'This is Splash Screen')],
+      body: Container(
+        width: double.infinity,
+        height: double.infinity,
+        decoration: const BoxDecoration(
+          gradient: AppColors.splashBackgroundGradient,
+        ),
+        child: SafeArea(
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 24.w),
+            child: Column(
+              children: [
+                const Spacer(),
+                Center(
+                  child: Image.asset(
+                    LogoPaths.appLogo,
+                    height: 240.h,
+                    width: 240.w,
+                    fit: BoxFit.contain,
+                  ),
+                ),
+                const Spacer(),
+                Padding(
+                  padding: EdgeInsets.only(bottom: 44.h),
+                  child: SpinKitFadingCircle(
+                    color: AppColors.primary,
+                    size: 46.r,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
