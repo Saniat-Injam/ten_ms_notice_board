@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../../../core/utils/constants/app_sizer.dart';
+import '../../../../core/utils/constants/app_spacing.dart';
+import '../../../../core/utils/theme/custom_themes/app_color_extension.dart';
 import '../providers/notice_board_provider.dart';
 import '../widgets/notice_card.dart';
 import '../widgets/notice_error_snackbar.dart';
@@ -10,16 +13,15 @@ import '../widgets/notice_filter_chips.dart';
 class NoticeBoardScreen extends ConsumerWidget {
   const NoticeBoardScreen({super.key});
 
-  static const Color _teal = Color(0xFF0A879C);
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(noticeBoardProvider);
     final notifier = ref.read(noticeBoardProvider.notifier);
     final filteredNotices = state.filteredNotices;
+    final colorScheme = context.colorScheme;
+    final appColors = context.appColors;
 
     return Scaffold(
-      backgroundColor: Colors.white,
       body: SafeArea(
         child: Stack(
           children: [
@@ -27,7 +29,7 @@ class NoticeBoardScreen extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
+                  padding: AppSpacing.headerPadding,
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     crossAxisAlignment: CrossAxisAlignment.center,
@@ -35,9 +37,9 @@ class NoticeBoardScreen extends ConsumerWidget {
                       Text(
                         'Notices',
                         style: GoogleFonts.inter(
-                          fontSize: 22,
+                          fontSize: 22.sp,
                           fontWeight: FontWeight.w700,
-                          color: const Color(0xFF111827),
+                          color: colorScheme.onSurface,
                           letterSpacing: -0.3,
                         ),
                       ),
@@ -45,15 +47,15 @@ class NoticeBoardScreen extends ConsumerWidget {
                         onTap: state.hasUnread ? notifier.markAllRead : null,
                         behavior: HitTestBehavior.opaque,
                         child: Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 4),
+                          padding: EdgeInsets.symmetric(vertical: AppSpacing.xsH),
                           child: Text(
                             'Mark all read',
                             style: GoogleFonts.inter(
-                              fontSize: 14,
+                              fontSize: 14.sp,
                               fontWeight: FontWeight.w600,
                               color: state.hasUnread
-                                  ? _teal
-                                  : const Color(0xFF9CA3AF),
+                                  ? colorScheme.primary
+                                  : appColors.mutedText,
                             ),
                           ),
                         ),
@@ -61,41 +63,39 @@ class NoticeBoardScreen extends ConsumerWidget {
                     ],
                   ),
                 ),
-                const SizedBox(height: 16),
+                AppSpacing.gapH16,
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  padding: AppSpacing.screenHorizontal,
                   child: NoticeFilterChips(
                     selectedFilter: state.selectedFilter,
                     onSelected: notifier.selectFilter,
                   ),
                 ),
-                const SizedBox(height: 18),
+                AppSpacing.gapH18,
                 Expanded(
                   child: state.isLoading
-                      ? const Center(
-                          child: CircularProgressIndicator(color: _teal),
+                      ? Center(
+                          child: CircularProgressIndicator(
+                            color: colorScheme.primary,
+                          ),
                         )
                       : filteredNotices.isEmpty
                           ? Center(
                               child: Text(
                                 'No notices to show',
                                 style: GoogleFonts.inter(
-                                  fontSize: 14,
+                                  fontSize: 14.sp,
                                   fontWeight: FontWeight.w500,
-                                  color: const Color(0xFF9CA3AF),
+                                  color: appColors.mutedText,
                                 ),
                               ),
                             )
                           : ListView.separated(
-                              padding: EdgeInsets.fromLTRB(
-                                20,
-                                0,
-                                20,
-                                state.errorMessage != null ? 84 : 24,
+                              padding: AppSpacing.listPadding(
+                                hasBanner: state.errorMessage != null,
                               ),
                               itemCount: filteredNotices.length,
-                              separatorBuilder: (_, _) =>
-                                  const SizedBox(height: 12),
+                              separatorBuilder: (_, _) => AppSpacing.gapH12,
                               itemBuilder: (context, index) {
                                 final notice = filteredNotices[index];
                                 return NoticeCard(
@@ -112,9 +112,9 @@ class NoticeBoardScreen extends ConsumerWidget {
             ),
             if (state.errorMessage != null)
               Positioned(
-                left: 16,
-                right: 16,
-                bottom: 16,
+                left: AppSpacing.lgW,
+                right: AppSpacing.lgW,
+                bottom: AppSpacing.lgH,
                 child: NoticeErrorBanner(
                   message: state.errorMessage!,
                   onRetry: notifier.retryLastFailed,

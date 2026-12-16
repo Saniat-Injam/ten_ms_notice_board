@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
-import '../../utils/constants/app_colors.dart';
+
 import '../../utils/constants/app_sizer.dart';
+import '../../utils/constants/app_spacing.dart';
+import '../../utils/theme/custom_themes/app_color_extension.dart';
 import 'custom_text.dart';
 
 class TextWithArrow extends StatelessWidget {
@@ -23,36 +25,35 @@ class TextWithArrow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = context.colorScheme;
+
     return GestureDetector(
       onTap: onTap,
-      child:
-      Container(
+      child: Container(
         width: double.infinity,
-        padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 14.h),
+        padding: AppSpacing.arrowContainerPadding,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8.r),
-          border: Border.all(color: AppColors.primary, width: 0.5),
+          borderRadius: AppSpacing.borderRadiusSm,
+          border: Border.all(color: colorScheme.primary, width: 0.5),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            // CustomText Widget
             Flexible(
               child: CustomText(
                 text: text ?? '',
                 fontSize: fontSize ?? 14.sp,
                 textOverflow: TextOverflow.ellipsis,
-                color: AppColors.textPrimary,
-                fontWeight: fontWeight ?? FontWeight.w500
+                color: color ?? colorScheme.onSurface,
+                fontWeight: fontWeight ?? FontWeight.w500,
               ),
             ),
-            SizedBox(width: 8.w),
-            // Arrow Icon
+            AppSpacing.gapW8,
             Icon(
               Icons.arrow_forward_ios,
-              size: 16.w,
-              color: Colors.grey,
+              size: AppSpacing.smallIconSize,
+              color: colorScheme.onSurfaceVariant,
             ),
           ],
         ),

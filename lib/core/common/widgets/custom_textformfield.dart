@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../../utils/constants/app_colors.dart';
+
 import '../../utils/constants/app_sizer.dart';
+import '../../utils/constants/app_spacing.dart';
+import '../../utils/theme/custom_themes/app_color_extension.dart';
 
 class CustomTextFormField extends StatelessWidget {
   final TextEditingController controller;
@@ -62,17 +64,21 @@ class CustomTextFormField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = context.colorScheme;
+    final appColors = context.appColors;
+
     return Container(
       decoration: BoxDecoration(
-        color: containerColor ?? const Color(0xffF9FAFB),
+        color: containerColor ?? appColors.inputFill,
         border: Border.all(
-          color: containerBorderColor ?? const Color(0xffE0E0E0),
-          width: containerBorderWidth ?? 0.5,
+          color: containerBorderColor ?? appColors.inputBorder,
+          width: containerBorderWidth ?? 1,
         ),
-        borderRadius: BorderRadius.circular(8.r),
+        borderRadius: AppSpacing.borderRadiusSm,
       ),
       child: TextFormField(
         controller: controller,
+        onChanged: onChanged,
         readOnly: readonly,
         obscureText: obscureText,
         maxLines: maxLines ?? 1,
@@ -83,48 +89,44 @@ class CustomTextFormField extends StatelessWidget {
         style: GoogleFonts.inter(
           fontSize: 16.sp,
           fontWeight: FontWeight.w400,
-          color: AppColors.textPrimary,
+          color: colorScheme.onSurface,
         ),
         decoration: InputDecoration(
+          filled: false,
           hintText: hintText,
-          hintStyle:
-              hintTextStyle ??
+          hintStyle: hintTextStyle ??
               GoogleFonts.inter(
                 fontSize: 15.sp,
                 fontWeight: FontWeight.w400,
-                color: AppColors.textSecondary,
+                color: colorScheme.onSurfaceVariant,
               ),
           prefixText: prefixText != null ? '$prefixText  ' : null,
-          prefixStyle:
-              prefixTextStyle ??
+          prefixStyle: prefixTextStyle ??
               GoogleFonts.inter(
                 fontSize: 15.sp,
                 fontWeight: FontWeight.w400,
-                color: AppColors.textSecondary,
+                color: colorScheme.onSurfaceVariant,
               ),
-          prefixIcon:
-              prefixIcon ??
+          prefixIcon: prefixIcon ??
               (prefixIconPath != null
                   ? Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 11.w),
-                    child: Image.asset(prefixIconPath!, width: 26.w),
-                  )
+                      padding: AppSpacing.inputIconPadding,
+                      child: Image.asset(prefixIconPath!, width: 26.w),
+                    )
                   : null),
-          suffixIcon:
-              suffixIcon ??
+          suffixIcon: suffixIcon ??
               (suffixIconPath != null
                   ? Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 11.w),
-                    child: Image.asset(suffixIconPath!, width: 26.w),
-                  )
+                      padding: AppSpacing.inputIconPadding,
+                      child: Image.asset(suffixIconPath!, width: 26.w),
+                    )
                   : null),
           suffixText: suffixText != null ? '  $suffixText' : null,
-          suffixStyle:
-              suffixTextStyle ??
+          suffixStyle: suffixTextStyle ??
               GoogleFonts.inter(
                 fontSize: 15.sp,
                 fontWeight: FontWeight.w400,
-                color: AppColors.textSecondary,
+                color: colorScheme.onSurfaceVariant,
               ),
           border: border ?? InputBorder.none,
           focusedBorder: focusedBorder ?? InputBorder.none,
@@ -132,7 +134,7 @@ class CustomTextFormField extends StatelessWidget {
           enabledBorder: enabledBorder ?? InputBorder.none,
           errorBorder: InputBorder.none,
           disabledBorder: InputBorder.none,
-          contentPadding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 12.w),
+          contentPadding: AppSpacing.inputContentPadding,
         ),
       ),
     );

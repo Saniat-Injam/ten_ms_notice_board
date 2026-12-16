@@ -1,19 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import '../../utils/constants/app_colors.dart';
 import '../../utils/constants/app_sizer.dart';
+import '../../utils/constants/app_spacing.dart';
+import '../../utils/theme/custom_themes/app_color_extension.dart';
 
 class CustomSubmitButton extends StatelessWidget {
   final String text;
   final VoidCallback onTap;
   final Widget? prefixIcon;
   final Widget? nextIcon;
-  final Widget? child; // Added child parameter
+  final Widget? child;
   final EdgeInsetsGeometry? padding;
   final BorderRadius? borderRadius;
-  final Color? color; // Added color parameter (button color)
-  final Color? textColor; // Added textColor parameter (text color)
+  final Color? color;
+  final Color? textColor;
 
   const CustomSubmitButton({
     super.key,
@@ -21,58 +22,61 @@ class CustomSubmitButton extends StatelessWidget {
     required this.onTap,
     this.prefixIcon,
     this.nextIcon,
-    this.child, // Child widget is passed as an optional parameter
+    this.child,
     this.padding,
     this.borderRadius,
-    this.color, // Optional color parameter
-    this.textColor, // Optional text color parameter
+    this.color,
+    this.textColor,
   });
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = context.colorScheme;
+    final resolvedRadius = borderRadius ?? AppSpacing.borderRadiusLg;
+    final resolvedBg = color ?? colorScheme.primary;
+    final resolvedFg = textColor ?? colorScheme.onPrimary;
+
     return Material(
-      color:
-          color ??
-          AppColors.primary, // Use the provided color or the default color
-      borderRadius: borderRadius ?? BorderRadius.circular(4.r),
+      color: resolvedBg,
+      borderRadius: resolvedRadius,
       child: InkWell(
-        splashColor: Colors.white.withValues(alpha: 0.5),
-        borderRadius: borderRadius ?? BorderRadius.circular(12.r),
+        splashColor: resolvedFg.withValues(alpha: 0.2),
+        borderRadius: resolvedRadius,
         onTap: onTap,
         child: Container(
           width: double.infinity,
-          padding: padding ?? EdgeInsets.symmetric(vertical: 17.h),
+          padding: padding ?? AppSpacing.buttonPadding,
           decoration: BoxDecoration(
-            borderRadius: borderRadius ?? BorderRadius.circular(12.r),
+            borderRadius: resolvedRadius,
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               if (prefixIcon != null) ...[
-                const SizedBox(),
                 SizedBox(
-                  height: 22.h,
-                  width: 22.w,
+                  height: AppSpacing.buttonIconSize,
+                  width: AppSpacing.buttonIconSize,
                   child: prefixIcon!,
                 ),
+                AppSpacing.gapW8,
               ],
-              SizedBox(width: 8.w),
-              // Display text if no child is passed
-              if (child == null) ...[
+              if (child == null)
                 Text(
                   text,
                   textAlign: TextAlign.center,
                   style: GoogleFonts.inter(
                     fontSize: 16.sp,
                     fontWeight: FontWeight.w600,
-                    color: textColor ?? AppColors.textWhite, // Use the provided text color or the default color
+                    color: resolvedFg,
                   ),
                 ),
-              ],
-              // Display child if passed
-              if (child != null) ...[child!],
+              ?child,
               if (nextIcon != null) ...[
-                SizedBox(width: 25.w, child: nextIcon!),
+                AppSpacing.gapW8,
+                SizedBox(
+                  width: AppSpacing.buttonIconSize,
+                  child: nextIcon!,
+                ),
               ],
             ],
           ),

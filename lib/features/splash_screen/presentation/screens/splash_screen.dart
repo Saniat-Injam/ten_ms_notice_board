@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 
 import '../../../../core/utils/constants/app_colors.dart';
-import '../../../../core/utils/constants/app_sizer.dart';
+import '../../../../core/utils/constants/app_spacing.dart';
 import '../../../../core/utils/constants/logo_paths.dart';
 import '../providers/splash_provider.dart';
 
@@ -23,24 +23,24 @@ class SplashScreen extends ConsumerWidget {
         ),
         child: SafeArea(
           child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 24.w),
+            padding: AppSpacing.splashPadding,
             child: Column(
               children: [
                 const Spacer(),
                 Center(
                   child: Image.asset(
                     LogoPaths.appLogo,
-                    height: 240.h,
-                    width: 240.w,
+                    height: AppSpacing.splashLogoSize,
+                    width: AppSpacing.splashLogoSize,
                     fit: BoxFit.contain,
                   ),
                 ),
                 const Spacer(),
                 Padding(
-                  padding: EdgeInsets.only(bottom: 44.h),
+                  padding: AppSpacing.splashLoaderBottom,
                   child: SpinKitFadingCircle(
                     color: AppColors.primary,
-                    size: 46.r,
+                    size: AppSpacing.splashLoaderSize,
                   ),
                 ),
               ],

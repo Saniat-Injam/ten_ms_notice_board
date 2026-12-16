@@ -1,10 +1,28 @@
 import 'package:flutter/material.dart';
 
+import '../../utils/constants/app_sizer.dart';
+import '../../utils/constants/app_spacing.dart';
+import '../../utils/theme/custom_themes/app_color_extension.dart';
+import '../widgets/custom_text.dart';
+
 class ErrorScreen extends StatelessWidget {
   const ErrorScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(body: Center(child: Text("Error Screen")));
+    return Scaffold(
+      body: SafeArea(
+        child: Padding(
+          padding: AppSpacing.screenPadding,
+          child: Center(
+            child: CustomText(
+              text: 'Error Screen',
+              fontSize: 16.sp,
+              color: context.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }

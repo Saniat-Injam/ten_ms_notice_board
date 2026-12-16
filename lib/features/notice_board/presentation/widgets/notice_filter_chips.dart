@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../../../core/utils/constants/app_sizer.dart';
+import '../../../../core/utils/constants/app_spacing.dart';
+import '../../../../core/utils/theme/custom_themes/app_color_extension.dart';
 import '../../data/models/notice_model.dart';
 
 class NoticeFilterChips extends StatelessWidget {
@@ -13,35 +16,36 @@ class NoticeFilterChips extends StatelessWidget {
   final NoticeFilter selectedFilter;
   final ValueChanged<NoticeFilter> onSelected;
 
-  static const Color _teal = Color(0xFF0A879C);
-  static const Color _borderColor = Color(0xFFCBD5E1);
-  static const Color _unselectedText = Color(0xFF374151);
-
   @override
   Widget build(BuildContext context) {
+    final colorScheme = context.colorScheme;
+    final appColors = context.appColors;
+
     return Wrap(
-      spacing: 8,
-      runSpacing: 8,
+      spacing: AppSpacing.smW,
+      runSpacing: AppSpacing.smH,
       children: NoticeFilter.values.map((filter) {
         final isSelected = filter == selectedFilter;
         return Material(
-          color: isSelected ? _teal : Colors.white,
+          color: isSelected ? colorScheme.primary : appColors.cardBackground,
           shape: StadiumBorder(
             side: isSelected
                 ? BorderSide.none
-                : const BorderSide(color: _borderColor, width: 1),
+                : BorderSide(color: appColors.chipBorder, width: 1),
           ),
           child: InkWell(
             onTap: () => onSelected(filter),
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: AppSpacing.borderRadiusPill,
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 7),
+              padding: AppSpacing.chipPadding,
               child: Text(
                 filter.label,
                 style: GoogleFonts.inter(
-                  fontSize: 13.5,
+                  fontSize: 13.5.sp,
                   fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
-                  color: isSelected ? Colors.white : _unselectedText,
+                  color: isSelected
+                      ? colorScheme.onPrimary
+                      : appColors.chipUnselectedText,
                 ),
               ),
             ),

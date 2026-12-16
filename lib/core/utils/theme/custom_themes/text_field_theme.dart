@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+
+import '../../constants/app_colors.dart';
 
 class AppTextFormFieldTheme {
   AppTextFormFieldTheme._();
 
   static InputDecorationTheme _baseInputDecorationTheme({
+    required Color fillColor,
     required Color labelColor,
     required Color hintColor,
     required Color errorColor,
@@ -16,64 +20,71 @@ class AppTextFormFieldTheme {
     required Color errorBorderColor,
     required Color focusedErrorBorderColor,
   }) {
+    final radius = BorderRadius.circular(12);
     return InputDecorationTheme(
+      filled: true,
+      fillColor: fillColor,
       errorMaxLines: 3,
       prefixIconColor: prefixIconColor,
       suffixIconColor: suffixIconColor,
-      labelStyle: TextStyle(fontSize: 14, color: labelColor),
-      hintStyle: TextStyle(fontSize: 14, color: hintColor),
-      errorStyle: TextStyle(fontSize: 12, color: errorColor),
-      floatingLabelStyle: TextStyle(color: labelColor.withValues(alpha: 0.8)),
+      labelStyle: GoogleFonts.inter(fontSize: 14, color: labelColor),
+      hintStyle: GoogleFonts.inter(fontSize: 14, color: hintColor),
+      errorStyle: GoogleFonts.inter(fontSize: 12, color: errorColor),
+      floatingLabelStyle: GoogleFonts.inter(
+        color: labelColor.withValues(alpha: 0.9),
+      ),
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: radius,
         borderSide: BorderSide(color: borderColor),
       ),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: radius,
         borderSide: BorderSide(color: enabledBorderColor),
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: BorderSide(color: focusedBorderColor),
+        borderRadius: radius,
+        borderSide: BorderSide(color: focusedBorderColor, width: 1.5),
       ),
       errorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: radius,
         borderSide: BorderSide(color: errorBorderColor),
       ),
       focusedErrorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: BorderSide(color: focusedErrorBorderColor),
+        borderRadius: radius,
+        borderSide: BorderSide(color: focusedErrorBorderColor, width: 1.5),
       ),
     );
   }
 
   static final InputDecorationTheme lightInputDecorationTheme =
       _baseInputDecorationTheme(
-    labelColor: Colors.black,
-    hintColor: Colors.black,
-    errorColor: Colors.red,
-    focusedErrorColor: Colors.orange,
-    prefixIconColor: Colors.grey,
-    suffixIconColor: Colors.grey,
-    borderColor: Colors.grey,
-    enabledBorderColor: Colors.grey,
-    focusedBorderColor: Colors.black,
-    errorBorderColor: Colors.red,
-    focusedErrorBorderColor: Colors.orange,
+    fillColor: AppColors.inputFillLight,
+    labelColor: AppColors.textPrimary,
+    hintColor: AppColors.textSecondary,
+    errorColor: AppColors.error,
+    focusedErrorColor: AppColors.warning,
+    prefixIconColor: AppColors.textSecondary,
+    suffixIconColor: AppColors.textSecondary,
+    borderColor: AppColors.borderLight,
+    enabledBorderColor: AppColors.borderLight,
+    focusedBorderColor: AppColors.primary,
+    errorBorderColor: AppColors.error,
+    focusedErrorBorderColor: AppColors.warning,
   );
 
   static final InputDecorationTheme darkInputDecorationTheme =
       _baseInputDecorationTheme(
-    labelColor: Colors.white,
-    hintColor: Colors.white70,
-    errorColor: Colors.redAccent,
-    focusedErrorColor: Colors.orangeAccent,
-    prefixIconColor: Colors.grey,
-    suffixIconColor: Colors.grey,
-    borderColor: Colors.grey,
-    enabledBorderColor: Colors.grey,
-    focusedBorderColor: Colors.white,
-    errorBorderColor: Colors.redAccent,
-    focusedErrorBorderColor: Colors.orangeAccent,
+    fillColor: AppColors.inputFillDark,
+    labelColor: AppColors.textPrimaryDark,
+    hintColor: AppColors.textSecondaryDark,
+    errorColor: AppColors.errorDark,
+    focusedErrorColor: AppColors.warning,
+    prefixIconColor: AppColors.textSecondaryDark,
+    suffixIconColor: AppColors.textSecondaryDark,
+    borderColor: AppColors.chipBorderDark,
+    enabledBorderColor: AppColors.chipBorderDark,
+    focusedBorderColor: AppColors.primaryDark,
+    errorBorderColor: AppColors.errorDark,
+    focusedErrorBorderColor: AppColors.warning,
   );
 }

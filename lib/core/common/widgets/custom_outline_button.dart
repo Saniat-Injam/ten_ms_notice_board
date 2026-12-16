@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../../utils/constants/app_colors.dart';
 import '../../utils/constants/app_sizer.dart';
+import '../../utils/constants/app_spacing.dart';
+import '../../utils/theme/custom_themes/app_color_extension.dart';
 import 'custom_text.dart';
 
 class CustomOutlineButton extends StatelessWidget {
@@ -24,44 +25,40 @@ class CustomOutlineButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = context.colorScheme;
+    final resolvedBorderColor = borderColor ?? colorScheme.primary;
+    final radius = AppSpacing.borderRadiusLg;
+
     return Material(
-      borderRadius: BorderRadius.circular(12.r),
-      color: Colors.white,
+      borderRadius: radius,
+      color: context.appColors.cardBackground,
       child: InkWell(
-        borderRadius: BorderRadius.circular(12.r),
-        splashColor: Colors.white.withValues(alpha: 0.5),
+        borderRadius: radius,
+        splashColor: colorScheme.primary.withValues(alpha: 0.12),
         onTap: onPressed,
         child: Container(
           width: containerWidth,
-          padding:
-              containerPadding ??
-              EdgeInsets.symmetric(
-                vertical: 17.h,
-                horizontal: 16.w,
-              ),
+          padding: containerPadding ?? AppSpacing.buttonPadding,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(4.r),
-            border: Border.all(color: borderColor ?? AppColors.primary),
+            borderRadius: radius,
+            border: Border.all(color: resolvedBorderColor),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               if (icon != null) ...[
-                const SizedBox(),
                 SizedBox(
-                  height: 23.h,
-                  width: 23.w,
+                  height: AppSpacing.buttonIconSize,
+                  width: AppSpacing.buttonIconSize,
                   child: icon!,
                 ),
+                AppSpacing.gapW12,
               ],
-              // SizedBox(
-              //   width: getWidth(12),
-              // ),
               CustomText(
                 text: text ?? '',
                 fontSize: 16.sp,
                 fontWeight: FontWeight.w600,
-                color: AppColors.primary,
+                color: colorScheme.primary,
               ),
             ],
           ),

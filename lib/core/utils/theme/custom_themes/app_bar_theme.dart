@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 import '../../constants/app_colors.dart';
 
@@ -10,38 +12,40 @@ class AppBarThemeData {
     required Color iconColor,
     required Color titleColor,
     required Color surfaceTintColor,
-    required double elevation,
+    required SystemUiOverlayStyle systemOverlayStyle,
   }) {
     return AppBarTheme(
-      foregroundColor: Colors.transparent,
+      foregroundColor: titleColor,
       surfaceTintColor: surfaceTintColor,
-      elevation: elevation,
+      elevation: 0,
+      scrolledUnderElevation: 0,
       backgroundColor: backgroundColor,
       iconTheme: IconThemeData(color: iconColor),
-      titleTextStyle: TextStyle(
+      titleTextStyle: GoogleFonts.inter(
         color: titleColor,
         fontSize: 20.0,
-        fontWeight: FontWeight.bold,
+        fontWeight: FontWeight.w700,
+        letterSpacing: -0.3,
       ),
       actionsIconTheme: IconThemeData(color: iconColor),
       centerTitle: true,
-      // systemOverlayStyle: SystemUiOverlayStyle.light,
+      systemOverlayStyle: systemOverlayStyle,
     );
   }
 
   static final AppBarTheme lightAppBarTheme = _baseAppBarTheme(
-    backgroundColor: Colors.white,
-    iconColor: Colors.black,
-    titleColor: Colors.black,
-    surfaceTintColor: AppColors.primary,
-    elevation: 3,
+    backgroundColor: AppColors.primaryBackground,
+    iconColor: AppColors.textPrimary,
+    titleColor: AppColors.textPrimary,
+    surfaceTintColor: Colors.transparent,
+    systemOverlayStyle: SystemUiOverlayStyle.dark,
   );
 
   static final AppBarTheme darkAppBarTheme = _baseAppBarTheme(
-    backgroundColor: Colors.grey[900]!,
-    iconColor: Colors.white,
-    titleColor: Colors.white,
+    backgroundColor: AppColors.backgroundDark,
+    iconColor: AppColors.textPrimaryDark,
+    titleColor: AppColors.textPrimaryDark,
     surfaceTintColor: Colors.transparent,
-    elevation: 0,
+    systemOverlayStyle: SystemUiOverlayStyle.light,
   );
 }

@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../../../core/utils/constants/app_sizer.dart';
+import '../../../../core/utils/constants/app_spacing.dart';
+import '../../../../core/utils/theme/custom_themes/app_color_extension.dart';
 import '../../data/models/notice_model.dart';
 
 class NoticeCard extends StatelessWidget {
@@ -15,16 +18,6 @@ class NoticeCard extends StatelessWidget {
   final bool isExpanded;
   final VoidCallback onTap;
 
-  static const Color _teal = Color(0xFF0A879C);
-  static const Color _unreadTitle = Color(0xFF111827);
-  static const Color _readTitle = Color(0xFF9CA3AF);
-  static const Color _unreadSubtitle = Color(0xFF6B7280);
-  static const Color _readSubtitle = Color(0xFFC0C7D1);
-  static const Color _unreadBorder = Color(0xFFE2E8F0);
-  static const Color _readBorder = Color(0xFFECEFF3);
-  static const Color _unreadIconBg = Color(0xFFF1F5F9);
-  static const Color _readIconBg = Color(0xFFF8FAFC);
-
   IconData _iconForCategory(NoticeCategory category) {
     return switch (category) {
       NoticeCategory.exams => Icons.campaign_rounded,
@@ -36,43 +29,45 @@ class NoticeCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isRead = notice.isRead;
+    final colorScheme = context.colorScheme;
+    final appColors = context.appColors;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Material(
-          color: Colors.white,
+          color: appColors.cardBackground,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: AppSpacing.borderRadiusLg,
             side: BorderSide(
-              color: isRead ? _readBorder : _unreadBorder,
+              color: isRead ? appColors.readBorder : appColors.unreadBorder,
               width: 1,
             ),
           ),
           child: InkWell(
             onTap: onTap,
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: AppSpacing.borderRadiusLg,
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+              padding: AppSpacing.cardPadding,
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Container(
-                    width: 44,
-                    height: 44,
+                    width: AppSpacing.noticeIconBoxSize,
+                    height: AppSpacing.noticeIconBoxSize,
                     decoration: BoxDecoration(
-                      color: isRead ? _readIconBg : _unreadIconBg,
-                      borderRadius: BorderRadius.circular(10),
+                      color: isRead
+                          ? appColors.readIconBackground
+                          : appColors.unreadIconBackground,
+                      borderRadius: AppSpacing.borderRadiusMd,
                     ),
                     child: Icon(
                       _iconForCategory(notice.category),
-                      size: 22,
-                      color: isRead
-                          ? const Color(0xFFD1D5DB)
-                          : const Color(0xFF334155),
+                      size: AppSpacing.noticeIconSize,
+                      color: isRead ? appColors.readIcon : appColors.unreadIcon,
                     ),
                   ),
-                  const SizedBox(width: 14),
+                  AppSpacing.gapW14,
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -80,20 +75,24 @@ class NoticeCard extends StatelessWidget {
                         Text(
                           notice.title,
                           style: GoogleFonts.inter(
-                            fontSize: 15,
+                            fontSize: 15.sp,
                             fontWeight:
                                 isRead ? FontWeight.w500 : FontWeight.w600,
-                            color: isRead ? _readTitle : _unreadTitle,
+                            color: isRead
+                                ? appColors.readTitle
+                                : appColors.unreadTitle,
                             height: 1.25,
                           ),
                         ),
-                        const SizedBox(height: 4),
+                        AppSpacing.gapH4,
                         Text(
                           '${notice.timeLabel} · ${notice.category.label}',
                           style: GoogleFonts.inter(
-                            fontSize: 13,
+                            fontSize: 13.sp,
                             fontWeight: FontWeight.w400,
-                            color: isRead ? _readSubtitle : _unreadSubtitle,
+                            color: isRead
+                                ? appColors.readSubtitle
+                                : appColors.unreadSubtitle,
                             height: 1.3,
                           ),
                         ),
@@ -101,13 +100,13 @@ class NoticeCard extends StatelessWidget {
                     ),
                   ),
                   if (!isRead) ...[
-                    const SizedBox(width: 12),
+                    AppSpacing.gapW12,
                     Text(
                       'New',
                       style: GoogleFonts.inter(
-                        fontSize: 13,
+                        fontSize: 13.sp,
                         fontWeight: FontWeight.w600,
-                        color: _teal,
+                        color: colorScheme.primary,
                       ),
                     ),
                   ],
@@ -122,20 +121,20 @@ class NoticeCard extends StatelessWidget {
           alignment: Alignment.topCenter,
           child: isExpanded
               ? Padding(
-                  padding: const EdgeInsets.fromLTRB(4, 10, 4, 2),
+                  padding: AppSpacing.cardExpandedOuterPadding,
                   child: Container(
-                    padding: const EdgeInsets.all(14),
+                    padding: AppSpacing.cardExpandedInnerPadding,
                     decoration: BoxDecoration(
-                      color: const Color(0xFFF8FAFC),
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: const Color(0xFFE2E8F0)),
+                      color: appColors.surfaceSubtle,
+                      borderRadius: AppSpacing.borderRadiusMd,
+                      border: Border.all(color: appColors.unreadBorder),
                     ),
                     child: Text(
                       notice.body,
                       style: GoogleFonts.inter(
-                        fontSize: 13.5,
+                        fontSize: 13.5.sp,
                         fontWeight: FontWeight.w400,
-                        color: const Color(0xFF334155),
+                        color: appColors.bodyText,
                         height: 1.5,
                       ),
                     ),
