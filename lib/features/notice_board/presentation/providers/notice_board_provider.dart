@@ -1,0 +1,197 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../data/models/notice_model.dart';
+import '../../data/repositories/notice_repository.dart';
+
+final noticeRepositoryProvider = Provider<NoticeRepository>((ref) {
+  return NoticeRepository();
+});
+
+class NoticeBoardState {
+  const NoticeBoardState({
+    this.notices = const [],
+    this.selectedFilter = NoticeFilter.all,
+    this.expandedNoticeId,
+    this.isLoading = false,
+    this.errorMessage,
+    this.failedNoticeId,
+    this.failedMarkAll = false,
+  });
+
+  final List<NoticeModel> notices;
+  final NoticeFilter selectedFilter;
+  final String? expandedNoticeId;
+  final bool isLoading;
+  final String? errorMessage;
+  final String? failedNoticeId;
+  final bool failedMarkAll;
+
+  List<NoticeModel> get filteredNotices {
+    return switch (selectedFilter) {
+      NoticeFilter.all => notices,
+      NoticeFilter.unread => notices.where((n) => !n.isRead).toList(),
+      NoticeFilter.exams =>
+        notices.where((n) => n.category == NoticeCategory.exams).toList(),
+      NoticeFilter.classes =>
+        notices.where((n) => n.category == NoticeCategory.classes).toList(),
+    };
+  }
+
+  bool get hasUnread => notices.any((n) => !n.isRead);
+
+  static const _sentinel = Object();
+
+  NoticeBoardState copyWith({
+    List<NoticeModel>? notices,
+    NoticeFilter? selectedFilter,
+    Object? expandedNoticeId = _sentinel,
+    bool? isLoading,
+    Object? errorMessage = _sentinel,
+    Object? failedNoticeId = _sentinel,
+    bool? failedMarkAll,
+  }) {
+    return NoticeBoardState(
+      notices: notices ?? this.notices,
+      selectedFilter: selectedFilter ?? this.selectedFilter,
+      expandedNoticeId: expandedNoticeId == _sentinel
+          ? this.expandedNoticeId
+          : expandedNoticeId as String?,
+      isLoading: isLoading ?? this.isLoading,
+      errorMessage: errorMessage == _sentinel
+          ? this.errorMessage
+          : errorMessage as String?,
+      failedNoticeId: failedNoticeId == _sentinel
+          ? this.failedNoticeId
+          : failedNoticeId as String?,
+      failedMarkAll: failedMarkAll ?? this.failedMarkAll,
+    );
+  }
+}
+
+final noticeBoardProvider =
+    NotifierProvider<NoticeBoardNotifier, NoticeBoardState>(
+  NoticeBoardNotifier.new,
+);
+
+class NoticeBoardNotifier extends Notifier<NoticeBoardState> {
+  @override
+  NoticeBoardState build() {
+    Future.microtask(loadNotices);
+    return const NoticeBoardState(isLoading: true);
+  }
+
+  NoticeRepository get _repository => ref.read(noticeRepositoryProvider);
+
+  Future<void> loadNotices() async {
+    try {
+      final notices = await _repository.fetchNotices();
+      state = state.copyWith(
+        notices: notices,
+        isLoading: false,
+      );
+    } catch (e) {
+      debugPrint('Failed to load notices: $e');
+      state = state.copyWith(isLoading: false);
+    }
+  }
+
+  void selectFilter(NoticeFilter filter) {
+    state = state.copyWith(
+      selectedFilter: filter,
+      expandedNoticeId: null,
+    );
+  }
+
+  Future<void> toggleNotice(String noticeId) async {
+    final isCurrentlyExpanded = state.expandedNoticeId == noticeId;
+    final nextExpandedId = isCurrentlyExpanded ? null : noticeId;
+
+    final targetIndex = state.notices.indexWhere((n) => n.id == noticeId);
+    if (targetIndex == -1) return;
+
+    final targetNotice = state.notices[targetIndex];
+
+    // Toggle expansion in place immediately.
+    if (targetNotice.isRead) {
+      state = state.copyWith(expandedNoticeId: nextExpandedId);
+      return;
+    }
+
+    // Optimistic mark as read + expand in place.
+    final previousNotices = state.notices;
+    final updatedNotices = [
+      for (final n in state.notices)
+        if (n.id == noticeId) n.copyWith(isRead: true) else n,
+    ];
+
+    state = state.copyWith(
+      notices: updatedNotices,
+      expandedNoticeId: nextExpandedId,
+      errorMessage: null,
+      failedNoticeId: null,
+      failedMarkAll: false,
+    );
+
+    try {
+      await _repository.markAsRead(noticeId);
+    } catch (_) {
+      // Rollback optimistic read state if saving fails.
+      state = state.copyWith(
+        notices: previousNotices,
+        errorMessage: "Couldn't mark as read",
+        failedNoticeId: noticeId,
+        failedMarkAll: false,
+      );
+    }
+  }
+
+  Future<void> markAllRead() async {
+    final unreadIds =
+        state.notices.where((n) => !n.isRead).map((n) => n.id).toList();
+    if (unreadIds.isEmpty) return;
+
+    final previousNotices = state.notices;
+    final updatedNotices =
+        state.notices.map((n) => n.copyWith(isRead: true)).toList();
+
+    state = state.copyWith(
+      notices: updatedNotices,
+      errorMessage: null,
+      failedNoticeId: null,
+      failedMarkAll: false,
+    );
+
+    try {
+      await _repository.markAllAsRead(unreadIds);
+    } catch (_) {
+      // Rollback optimistic update if saving fails.
+      state = state.copyWith(
+        notices: previousNotices,
+        errorMessage: "Couldn't mark as read",
+        failedNoticeId: null,
+        failedMarkAll: true,
+      );
+    }
+  }
+
+  Future<void> retryLastFailed() async {
+    final failedId = state.failedNoticeId;
+    final wasMarkAll = state.failedMarkAll;
+    dismissError();
+
+    if (wasMarkAll) {
+      await markAllRead();
+    } else if (failedId != null) {
+      await toggleNotice(failedId);
+    }
+  }
+
+  void dismissError() {
+    state = state.copyWith(
+      errorMessage: null,
+      failedNoticeId: null,
+      failedMarkAll: false,
+    );
+  }
+}

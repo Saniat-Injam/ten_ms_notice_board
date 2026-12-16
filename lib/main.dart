@@ -1,0 +1,35 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import 'my_app.dart';
+import 'core/utils/logging/logger_for_main.dart';
+
+// import 'package:notification_services_android_ios/firebase_options.dart';
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  // -*-*- Load environment variables -*-*-
+  // await dotenv.load(fileName: '.env'); // Must need to initialize before Firebase
+
+  // -*-*- Firebase Initialization -*-*-
+  // await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+
+  // -*-*- Initialize Local Notification Service -*-*-
+  // final localNotificationService = LocalNotificationService.instance();
+  // await localNotificationService.init();
+
+  // -*-*- Initialize Firebase Messaging Service -*-*-
+  // final firebaseMessagingService = FirebaseMessagingService.instance();
+  // await firebaseMessagingService.init(
+  //   localNotificationService: localNotificationService,
+  // );
+
+  await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+
+  Logger.init(kReleaseMode ? LogMode.live : LogMode.debug);
+
+  runApp(const ProviderScope(child: MyApp()));
+}
