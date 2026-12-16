@@ -98,6 +98,20 @@ class AppColors {
   static const Color bannerBackgroundDark = Color(0xFF1E293B);
   static const Color bannerActionAccent = Color(0xFFFBBF24);
 
+  // Shimmer & State Badge Colors
+  static const Color shimmerBaseLight = Color(0xFFE0E5EE);
+  static const Color shimmerHighlightLight = Color(0xFFF3F6FA);
+  static const Color shimmerBaseDark = Color(0xFF1E293B);
+  static const Color shimmerHighlightDark = Color(0xFF2D3B4F);
+
+  static const Color emptyBadgeLight = Color(0xFFD8EFF4);
+  static const Color emptyBadgeDark = Color(0xFF0E3A4A);
+  static const Color errorBadgeLight = Color(0xFFFBE9E7);
+  static const Color errorBadgeDark = Color(0xFF3B1D22);
+  static const Color stateBadgeIconLight = Color(0xFF64748B);
+  static const Color stateBadgeIconDark = Color(0xFFCBD5E1);
+  static const Color errorBadgeIconDark = Color(0xFFF87171);
+
   // Input Field Colors
   static const Color textFormFieldBorder = Color(0xFFD9D9D9);
   static const Color inputFillLight = Color(0xFFF9FAFB);

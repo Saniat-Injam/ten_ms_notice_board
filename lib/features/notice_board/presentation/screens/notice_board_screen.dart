@@ -7,8 +7,11 @@ import '../../../../core/utils/constants/app_spacing.dart';
 import '../../../../core/utils/theme/custom_themes/app_color_extension.dart';
 import '../providers/notice_board_provider.dart';
 import '../widgets/notice_card.dart';
+import '../widgets/notice_empty_state.dart';
 import '../widgets/notice_error_snackbar.dart';
+import '../widgets/notice_error_state.dart';
 import '../widgets/notice_filter_chips.dart';
+import '../widgets/notice_loading_skeleton.dart';
 
 class NoticeBoardScreen extends ConsumerWidget {
   const NoticeBoardScreen({super.key});
@@ -20,6 +23,8 @@ class NoticeBoardScreen extends ConsumerWidget {
     final filteredNotices = state.filteredNotices;
     final colorScheme = context.colorScheme;
     final appColors = context.appColors;
+    final showLoadedControls =
+        !state.isLoading && !state.hasLoadError && state.notices.isNotEmpty;
 
     return Scaffold(
       body: SafeArea(
@@ -43,70 +48,63 @@ class NoticeBoardScreen extends ConsumerWidget {
                           letterSpacing: -0.3,
                         ),
                       ),
-                      GestureDetector(
-                        onTap: state.hasUnread ? notifier.markAllRead : null,
-                        behavior: HitTestBehavior.opaque,
-                        child: Padding(
-                          padding: EdgeInsets.symmetric(vertical: AppSpacing.xsH),
-                          child: Text(
-                            'Mark all read',
-                            style: GoogleFonts.inter(
-                              fontSize: 14.sp,
-                              fontWeight: FontWeight.w600,
-                              color: state.hasUnread
-                                  ? colorScheme.primary
-                                  : appColors.mutedText,
+                      if (showLoadedControls)
+                        GestureDetector(
+                          onTap: state.hasUnread ? notifier.markAllRead : null,
+                          behavior: HitTestBehavior.opaque,
+                          child: Padding(
+                            padding:
+                                EdgeInsets.symmetric(vertical: AppSpacing.xsH),
+                            child: Text(
+                              'Mark all read',
+                              style: GoogleFonts.inter(
+                                fontSize: 14.sp,
+                                fontWeight: FontWeight.w600,
+                                color: state.hasUnread
+                                    ? colorScheme.primary
+                                    : appColors.mutedText,
+                              ),
                             ),
                           ),
                         ),
-                      ),
                     ],
                   ),
                 ),
-                AppSpacing.gapH16,
-                Padding(
-                  padding: AppSpacing.screenHorizontal,
-                  child: NoticeFilterChips(
-                    selectedFilter: state.selectedFilter,
-                    onSelected: notifier.selectFilter,
+                if (showLoadedControls) ...[
+                  AppSpacing.gapH16,
+                  Padding(
+                    padding: AppSpacing.screenHorizontal,
+                    child: NoticeFilterChips(
+                      selectedFilter: state.selectedFilter,
+                      onSelected: notifier.selectFilter,
+                    ),
                   ),
-                ),
+                ],
                 AppSpacing.gapH18,
                 Expanded(
                   child: state.isLoading
-                      ? Center(
-                          child: CircularProgressIndicator(
-                            color: colorScheme.primary,
-                          ),
-                        )
-                      : filteredNotices.isEmpty
-                          ? Center(
-                              child: Text(
-                                'No notices to show',
-                                style: GoogleFonts.inter(
-                                  fontSize: 14.sp,
-                                  fontWeight: FontWeight.w500,
-                                  color: appColors.mutedText,
+                      ? const NoticeLoadingSkeleton()
+                      : state.hasLoadError
+                          ? NoticeErrorState(onRetry: notifier.retryLoad)
+                          : filteredNotices.isEmpty
+                              ? const NoticeEmptyState()
+                              : ListView.separated(
+                                  padding: AppSpacing.listPadding(
+                                    hasBanner: state.errorMessage != null,
+                                  ),
+                                  itemCount: filteredNotices.length,
+                                  separatorBuilder: (_, _) => AppSpacing.gapH12,
+                                  itemBuilder: (context, index) {
+                                    final notice = filteredNotices[index];
+                                    return NoticeCard(
+                                      notice: notice,
+                                      isExpanded:
+                                          state.expandedNoticeId == notice.id,
+                                      onTap: () =>
+                                          notifier.toggleNotice(notice.id),
+                                    );
+                                  },
                                 ),
-                              ),
-                            )
-                          : ListView.separated(
-                              padding: AppSpacing.listPadding(
-                                hasBanner: state.errorMessage != null,
-                              ),
-                              itemCount: filteredNotices.length,
-                              separatorBuilder: (_, _) => AppSpacing.gapH12,
-                              itemBuilder: (context, index) {
-                                final notice = filteredNotices[index];
-                                return NoticeCard(
-                                  notice: notice,
-                                  isExpanded:
-                                      state.expandedNoticeId == notice.id,
-                                  onTap: () =>
-                                      notifier.toggleNotice(notice.id),
-                                );
-                              },
-                            ),
                 ),
               ],
             ),

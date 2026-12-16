@@ -102,9 +102,15 @@ class AppSpacing {
   // Component sizing tokens
   static double get noticeIconBoxSize => 44.r;
   static double get noticeIconSize => 22.r;
+  static double get skeletonThumbSize => 54.r;
+  static double get skeletonBarHeight => 11.h;
+  static double get stateBadgeSize => 88.r;
+  static double get stateBadgeIconSize => 40.r;
   static double get splashLogoSize => 240.r;
   static double get splashLoaderSize => 46.r;
   static double get buttonIconSize => 22.r;
   static double get smallIconSize => 16.r;
   static double get mediumIconSize => 24.r;
+  static EdgeInsets get retryButtonPadding =>
+      EdgeInsets.symmetric(horizontal: 28.w, vertical: 11.h);
 }

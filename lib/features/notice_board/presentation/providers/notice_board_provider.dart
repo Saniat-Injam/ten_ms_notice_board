@@ -1,12 +1,15 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../data/models/notice_model.dart';
 import '../../data/repositories/notice_repository.dart';
 
-final noticeRepositoryProvider = Provider<NoticeRepository>((ref) {
+part 'notice_board_provider.g.dart';
+
+@riverpod
+NoticeRepository noticeRepository(Ref ref) {
   return NoticeRepository();
-});
+}
 
 class NoticeBoardState {
   const NoticeBoardState({
@@ -14,6 +17,7 @@ class NoticeBoardState {
     this.selectedFilter = NoticeFilter.all,
     this.expandedNoticeId,
     this.isLoading = false,
+    this.hasLoadError = false,
     this.errorMessage,
     this.failedNoticeId,
     this.failedMarkAll = false,
@@ -23,6 +27,7 @@ class NoticeBoardState {
   final NoticeFilter selectedFilter;
   final String? expandedNoticeId;
   final bool isLoading;
+  final bool hasLoadError;
   final String? errorMessage;
   final String? failedNoticeId;
   final bool failedMarkAll;
@@ -47,6 +52,7 @@ class NoticeBoardState {
     NoticeFilter? selectedFilter,
     Object? expandedNoticeId = _sentinel,
     bool? isLoading,
+    bool? hasLoadError,
     Object? errorMessage = _sentinel,
     Object? failedNoticeId = _sentinel,
     bool? failedMarkAll,
@@ -58,6 +64,7 @@ class NoticeBoardState {
           ? this.expandedNoticeId
           : expandedNoticeId as String?,
       isLoading: isLoading ?? this.isLoading,
+      hasLoadError: hasLoadError ?? this.hasLoadError,
       errorMessage: errorMessage == _sentinel
           ? this.errorMessage
           : errorMessage as String?,
@@ -69,12 +76,8 @@ class NoticeBoardState {
   }
 }
 
-final noticeBoardProvider =
-    NotifierProvider<NoticeBoardNotifier, NoticeBoardState>(
-  NoticeBoardNotifier.new,
-);
-
-class NoticeBoardNotifier extends Notifier<NoticeBoardState> {
+@Riverpod(keepAlive: true)
+class NoticeBoard extends _$NoticeBoard {
   @override
   NoticeBoardState build() {
     Future.microtask(loadNotices);
@@ -84,17 +87,29 @@ class NoticeBoardNotifier extends Notifier<NoticeBoardState> {
   NoticeRepository get _repository => ref.read(noticeRepositoryProvider);
 
   Future<void> loadNotices() async {
+    state = state.copyWith(
+      isLoading: true,
+      hasLoadError: false,
+    );
     try {
       final notices = await _repository.fetchNotices();
+      if (!ref.mounted) return;
       state = state.copyWith(
         notices: notices,
         isLoading: false,
+        hasLoadError: false,
       );
     } catch (e) {
       debugPrint('Failed to load notices: $e');
-      state = state.copyWith(isLoading: false);
+      if (!ref.mounted) return;
+      state = state.copyWith(
+        isLoading: false,
+        hasLoadError: true,
+      );
     }
   }
+
+  Future<void> retryLoad() => loadNotices();
 
   void selectFilter(NoticeFilter filter) {
     state = state.copyWith(

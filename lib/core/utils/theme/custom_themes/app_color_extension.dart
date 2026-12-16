@@ -28,6 +28,12 @@ class AppColorExtension extends ThemeExtension<AppColorExtension> {
     required this.bannerText,
     required this.bannerAction,
     required this.linkColor,
+    required this.shimmerBase,
+    required this.shimmerHighlight,
+    required this.emptyBadgeBackground,
+    required this.emptyBadgeIcon,
+    required this.errorBadgeBackground,
+    required this.errorBadgeIcon,
   });
 
   final Color cardBackground;
@@ -52,6 +58,12 @@ class AppColorExtension extends ThemeExtension<AppColorExtension> {
   final Color bannerText;
   final Color bannerAction;
   final Color linkColor;
+  final Color shimmerBase;
+  final Color shimmerHighlight;
+  final Color emptyBadgeBackground;
+  final Color emptyBadgeIcon;
+  final Color errorBadgeBackground;
+  final Color errorBadgeIcon;
 
   static const AppColorExtension light = AppColorExtension(
     cardBackground: AppColors.cardLight,
@@ -76,6 +88,12 @@ class AppColorExtension extends ThemeExtension<AppColorExtension> {
     bannerText: AppColors.textWhite,
     bannerAction: AppColors.bannerActionAccent,
     linkColor: AppColors.linkBlue,
+    shimmerBase: AppColors.shimmerBaseLight,
+    shimmerHighlight: AppColors.shimmerHighlightLight,
+    emptyBadgeBackground: AppColors.emptyBadgeLight,
+    emptyBadgeIcon: AppColors.stateBadgeIconLight,
+    errorBadgeBackground: AppColors.errorBadgeLight,
+    errorBadgeIcon: AppColors.stateBadgeIconLight,
   );
 
   static const AppColorExtension dark = AppColorExtension(
@@ -101,6 +119,12 @@ class AppColorExtension extends ThemeExtension<AppColorExtension> {
     bannerText: AppColors.textPrimaryDark,
     bannerAction: AppColors.bannerActionAccent,
     linkColor: AppColors.primaryDark,
+    shimmerBase: AppColors.shimmerBaseDark,
+    shimmerHighlight: AppColors.shimmerHighlightDark,
+    emptyBadgeBackground: AppColors.emptyBadgeDark,
+    emptyBadgeIcon: AppColors.stateBadgeIconDark,
+    errorBadgeBackground: AppColors.errorBadgeDark,
+    errorBadgeIcon: AppColors.errorBadgeIconDark,
   );
 
   @override
@@ -127,6 +151,12 @@ class AppColorExtension extends ThemeExtension<AppColorExtension> {
     Color? bannerText,
     Color? bannerAction,
     Color? linkColor,
+    Color? shimmerBase,
+    Color? shimmerHighlight,
+    Color? emptyBadgeBackground,
+    Color? emptyBadgeIcon,
+    Color? errorBadgeBackground,
+    Color? errorBadgeIcon,
   }) {
     return AppColorExtension(
       cardBackground: cardBackground ?? this.cardBackground,
@@ -151,6 +181,12 @@ class AppColorExtension extends ThemeExtension<AppColorExtension> {
       bannerText: bannerText ?? this.bannerText,
       bannerAction: bannerAction ?? this.bannerAction,
       linkColor: linkColor ?? this.linkColor,
+      shimmerBase: shimmerBase ?? this.shimmerBase,
+      shimmerHighlight: shimmerHighlight ?? this.shimmerHighlight,
+      emptyBadgeBackground: emptyBadgeBackground ?? this.emptyBadgeBackground,
+      emptyBadgeIcon: emptyBadgeIcon ?? this.emptyBadgeIcon,
+      errorBadgeBackground: errorBadgeBackground ?? this.errorBadgeBackground,
+      errorBadgeIcon: errorBadgeIcon ?? this.errorBadgeIcon,
     );
   }
 
@@ -184,6 +220,14 @@ class AppColorExtension extends ThemeExtension<AppColorExtension> {
       bannerText: Color.lerp(bannerText, other.bannerText, t)!,
       bannerAction: Color.lerp(bannerAction, other.bannerAction, t)!,
       linkColor: Color.lerp(linkColor, other.linkColor, t)!,
+      shimmerBase: Color.lerp(shimmerBase, other.shimmerBase, t)!,
+      shimmerHighlight: Color.lerp(shimmerHighlight, other.shimmerHighlight, t)!,
+      emptyBadgeBackground:
+          Color.lerp(emptyBadgeBackground, other.emptyBadgeBackground, t)!,
+      emptyBadgeIcon: Color.lerp(emptyBadgeIcon, other.emptyBadgeIcon, t)!,
+      errorBadgeBackground:
+          Color.lerp(errorBadgeBackground, other.errorBadgeBackground, t)!,
+      errorBadgeIcon: Color.lerp(errorBadgeIcon, other.errorBadgeIcon, t)!,
     );
   }
 }

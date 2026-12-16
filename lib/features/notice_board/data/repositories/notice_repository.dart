@@ -45,6 +45,7 @@ class NoticeRepository {
   ];
 
   Future<List<NoticeModel>> fetchNotices() async {
+    await Future<void>.delayed(const Duration(seconds: 5));
     final prefs = await SharedPreferences.getInstance();
     final savedReadIds = prefs.getStringList(_readIdsKey);
     if (savedReadIds == null) {
