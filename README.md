@@ -176,3 +176,56 @@ Follow Flutter, Riverpod, and clean architecture best practices. Avoid unnecessa
 
 [my_rules.md](file;file:///d%3A/ten_ms_notice_board/.agents/rules/my_rules.md) 
 
+
+*** My Vision ***
+
+# What I Would Do With More Time
+
+If I had more time to work on this EdTech project, I would focus on expanding its functionality, improving the user experience, and making the application more scalable and feature-rich.
+
+### 1. Complete Application Development and API Integration
+
+I would complete the remaining application features, integrate all necessary APIs, and ensure that every module works seamlessly. I would also focus on improving application architecture, performance, error handling, and maintainability.
+
+### 2. Instructor-Student Communication
+
+I would implement an integrated communication system featuring:
+
+- **Real-time messaging:** Using Socket.IO or WebSockets.
+- **Audio and video calling:** Using WebRTC.
+
+This would allow students to communicate directly with instructors without relying on external platforms.
+
+### 3. Scalable Live Classes
+
+I would introduce an integrated live-class system that supports hundreds of students simultaneously.
+
+- **Live streaming:** Using WebRTC with an SFU architecture.
+- **SFU infrastructure:** Using self-hosted LiveKit.
+- **Real-time interaction:** Using Socket.IO or WebSockets for live comments, questions, and feedback.
+
+This would allow students to attend and participate in live classes directly within the application without depending on Zoom or Google Meet.
+
+### 4. AI-Powered Mock Interviews and Assessment
+
+I would explore AI-powered mock interviews where students can practice answering questions through real-time voice interactions. The system could evaluate their responses, provide constructive feedback, identify weaknesses, and recommend relevant learning materials.
+
+### 5. Course Subscription and Payment Integration
+
+I would integrate a flexible payment system that allows students to purchase individual courses, subscribe to learning packages, and access premium features such as live classes. I also have professional experience integrating Stripe for international clients.
+
+### 6. Self-Hosted WebRTC Infrastructure and Cost Optimization
+
+Rather than relying on expensive managed communication services such as ZEGOCLOUD or Agora, I would implement a self-hosted WebRTC solution using LiveKit and SFU architecture.
+
+This would provide greater control over the infrastructure and help reduce recurring third-party service costs as the platform scales. I would also configure STUN/TURN servers and manage bandwidth, deployment, and monitoring.
+
+### 7. Google Maps Integration
+
+I would integrate Google Maps to help students and parents locate 10-Minute school branches, explore nearby locations, and get directions directly from the application.
+
+### Conclusion
+
+My vision would be to transform this project into a complete digital learning platform where students can access courses, communicate with instructors, attend live classes, practice AI-powered interviews, and access educational services from a single application.
+
+I would prioritize building a scalable, cost-efficient, and student-focused platform that combines traditional learning with modern communication and AI technologies.
