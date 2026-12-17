@@ -4,19 +4,9 @@ A new Flutter project.
 
 ## Screenshots
 
-### Splash Screen
-
-![Splash screen](assets/screenshots/splash.png)
-
-### Notice Board
-
-![Notice board - Light mode loading](assets/screenshots/notices-light-loading.png)
-
-![Notice board - Dark mode loading](assets/screenshots/notices-dark-loading.png)
-
-![Notice board - Light mode](assets/screenshots/notices-light.png)
-
-![Notice board - Dark mode](assets/screenshots/notices-dark.png)
+| Splash Screen | Notice Board - Light Loading | Notice Board - Dark Loading | Notice Board - Light | Notice Board - Dark |
+| --- | --- | --- | --- | --- |
+| ![Splash screen](assets/screenshots/splash.png) | ![Notice board - Light mode loading](assets/screenshots/notices-light-loading.png) | ![Notice board - Dark mode loading](assets/screenshots/notices-dark-loading.png) | ![Notice board - Light mode](assets/screenshots/notices-light.png) | ![Notice board - Dark mode](assets/screenshots/notices-dark.png) |
 
 ## Getting Started
 
