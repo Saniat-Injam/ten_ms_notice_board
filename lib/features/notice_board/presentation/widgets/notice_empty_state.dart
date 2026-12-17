@@ -3,18 +3,31 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/localization/locale_keys.g.dart';
-
 import '../../../../core/utils/constants/app_sizer.dart';
 import '../../../../core/utils/constants/app_spacing.dart';
 import '../../../../core/utils/theme/custom_themes/app_color_extension.dart';
+import '../../data/models/notice_model.dart';
 
 class NoticeEmptyState extends StatelessWidget {
-  const NoticeEmptyState({super.key});
+  const NoticeEmptyState({super.key, this.selectedFilter = NoticeFilter.all});
+
+  final NoticeFilter selectedFilter;
 
   @override
   Widget build(BuildContext context) {
     final colorScheme = context.colorScheme;
     final appColors = context.appColors;
+    final isUnreadFilter = selectedFilter == NoticeFilter.unread;
+
+    final title = isUnreadFilter
+        ? LocaleKeys.notice_board_unread_empty_title.tr()
+        : LocaleKeys.notice_board_empty_title.tr();
+    final subtitle = isUnreadFilter
+        ? LocaleKeys.notice_board_unread_empty_subtitle.tr()
+        : LocaleKeys.notice_board_empty_subtitle.tr();
+    final icon = isUnreadFilter
+        ? Icons.check_circle_outline_rounded
+        : Icons.campaign_rounded;
 
     return Center(
       child: Padding(
@@ -30,14 +43,16 @@ class NoticeEmptyState extends StatelessWidget {
                 shape: BoxShape.circle,
               ),
               child: Icon(
-                Icons.campaign_rounded,
+                icon,
                 size: AppSpacing.stateBadgeIconSize,
-                color: appColors.emptyBadgeIcon,
+                color: isUnreadFilter
+                    ? colorScheme.primary
+                    : appColors.emptyBadgeIcon,
               ),
             ),
             AppSpacing.gapH18,
             Text(
-              LocaleKeys.notice_board_empty_title.tr(),
+              title,
               textAlign: TextAlign.center,
               style: GoogleFonts.inter(
                 fontSize: 18.sp,
@@ -48,7 +63,7 @@ class NoticeEmptyState extends StatelessWidget {
             ),
             AppSpacing.gapH8,
             Text(
-              LocaleKeys.notice_board_empty_subtitle.tr(),
+              subtitle,
               textAlign: TextAlign.center,
               style: GoogleFonts.inter(
                 fontSize: 14.5.sp,

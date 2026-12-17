@@ -9,6 +9,53 @@ part of 'notice_board_provider.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 
+@ProviderFor(noticeMockAdapter)
+final noticeMockAdapterProvider = NoticeMockAdapterProvider._();
+
+final class NoticeMockAdapterProvider
+    extends
+        $FunctionalProvider<
+          NoticeMockAdapter,
+          NoticeMockAdapter,
+          NoticeMockAdapter
+        >
+    with $Provider<NoticeMockAdapter> {
+  NoticeMockAdapterProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'noticeMockAdapterProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$noticeMockAdapterHash();
+
+  @$internal
+  @override
+  $ProviderElement<NoticeMockAdapter> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  NoticeMockAdapter create(Ref ref) {
+    return noticeMockAdapter(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(NoticeMockAdapter value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<NoticeMockAdapter>(value),
+    );
+  }
+}
+
+String _$noticeMockAdapterHash() => r'145d853e0f0d2d4f95b22b1ae6aa4dbe5cd92578';
+
 @ProviderFor(noticeNetworkCaller)
 final noticeNetworkCallerProvider = NoticeNetworkCallerProvider._();
 
@@ -49,7 +96,7 @@ final class NoticeNetworkCallerProvider
 }
 
 String _$noticeNetworkCallerHash() =>
-    r'293c0652d39dbd9693ccdb8e064b947f97f14ad0';
+    r'bd42dddc3644ba34bcbebf1a88435dedfedf8c3c';
 
 @ProviderFor(noticeRepository)
 final noticeRepositoryProvider = NoticeRepositoryProvider._();
@@ -129,7 +176,7 @@ final class NoticeBoardProvider
   }
 }
 
-String _$noticeBoardHash() => r'0b49a03c1a8f27163295a60e92699e650748aeab';
+String _$noticeBoardHash() => r'93392f6ddfe67e72b5dc6e50892056f34a39489d';
 
 abstract class _$NoticeBoard extends $Notifier<NoticeBoardState> {
   NoticeBoardState build();

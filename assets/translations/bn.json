@@ -2,6 +2,7 @@
   "common": {
     "retry": "আবার চেষ্টা করুন",
     "retry_upper": "আবার চেষ্টা",
+    "undo": "পূর্বাবস্থায়",
     "error_screen": "ত্রুটি স্ক্রিন"
   },
   "notice_board": {
@@ -10,14 +11,24 @@
     "new_badge": "নতুন",
     "empty_title": "এখনও কোনো নোটিশ নেই",
     "empty_subtitle": "আপনার স্কুলের নতুন নোটিশ\nএখানে দেখা যাবে",
+    "unread_empty_title": "সব নোটিশ পড়া হয়ে গেছে",
+    "unread_empty_subtitle": "এই মুহূর্তে কোনো অপঠিত নোটিশ নেই।",
     "error_title": "নোটিশ লোড করা যায়নি",
     "error_subtitle": "আপনার সংযোগ পরীক্ষা করে\nআবার চেষ্টা করুন।",
     "mark_read_error": "পঠিত হিসেবে চিহ্নিত করা যায়নি",
+    "mark_unread_error": "অপঠিত হিসেবে চিহ্নিত করা যায়নি",
+    "swipe_mark_read": "পঠিত করুন",
+    "swipe_mark_unread": "অপঠিত করুন",
+    "marked_read_undo": "পঠিত হিসেবে চিহ্নিত",
+    "marked_unread_undo": "অপঠিত হিসেবে চিহ্নিত",
+    "open_attachment": "সংযুক্তি খুলুন",
+    "attachment_open_error": "লিঙ্ক খোলা যায়নি",
     "filters": {
       "all": "সব",
       "unread": "অপঠিত",
       "exams": "পরীক্ষা",
-      "classes": "ক্লাস"
+      "classes": "ক্লাস",
+      "general": "সাধারণ"
     },
     "categories": {
       "exams": "পরীক্ষা",
@@ -30,7 +41,13 @@
     "language_label": "ভাষা",
     "language_subtitle": "আপনার পছন্দের ভাষা নির্বাচন করুন",
     "english": "English",
-    "bangla": "বাংলা"
+    "bangla": "বাংলা",
+    "debug_title": "ডেমো ও টেস্ট নিয়ন্ত্রণ",
+    "debug_subtitle": "পরীক্ষার জন্য অবস্থা নির্ধারণ করুন",
+    "debug_fail_load": "পরবর্তী লোড ব্যর্থ করুন",
+    "debug_fail_save": "পরবর্তী সংরক্ষণ ব্যর্থ করুন",
+    "debug_empty_load": "খালি নোটিশ তালিকা দেখান",
+    "debug_reset_read": "পঠিত অবস্থা রিসেট করুন"
   },
   "screens": {
     "home": "এটি হোম স্ক্রিন",

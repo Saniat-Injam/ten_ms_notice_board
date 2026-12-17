@@ -76,6 +76,20 @@ class NoticeRepository {
     }
   }
 
+  Future<void> markAsUnread(String noticeId) async {
+    final response = await _networkCaller.postRequest(
+      AppUrls.markNoticeUnread(noticeId),
+      requiresAuth: false,
+    );
+    if (!response.isSuccess) {
+      throw Exception(
+        response.errorMessage.isNotEmpty
+            ? response.errorMessage
+            : "Couldn't mark as unread",
+      );
+    }
+  }
+
   Future<void> markAllAsRead(List<String> noticeIds) async {
     final response = await _networkCaller.postRequest(
       AppUrls.markAllNoticesRead,

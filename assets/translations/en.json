@@ -2,6 +2,7 @@
   "common": {
     "retry": "Retry",
     "retry_upper": "RETRY",
+    "undo": "UNDO",
     "error_screen": "Error Screen"
   },
   "notice_board": {
@@ -10,14 +11,24 @@
     "new_badge": "New",
     "empty_title": "No notices yet",
     "empty_subtitle": "New notices from your school\nshow up here",
+    "unread_empty_title": "You're all caught up",
+    "unread_empty_subtitle": "You have read every notice for now.",
     "error_title": "Couldn't load notices",
     "error_subtitle": "Check your connection and try\nagain.",
     "mark_read_error": "Couldn't mark as read",
+    "mark_unread_error": "Couldn't mark as unread",
+    "swipe_mark_read": "Mark as read",
+    "swipe_mark_unread": "Mark as unread",
+    "marked_read_undo": "Marked as read",
+    "marked_unread_undo": "Marked as unread",
+    "open_attachment": "Open attachment",
+    "attachment_open_error": "Couldn't open link",
     "filters": {
       "all": "All",
       "unread": "Unread",
       "exams": "Exams",
-      "classes": "Classes"
+      "classes": "Classes",
+      "general": "General"
     },
     "categories": {
       "exams": "Exams",
@@ -30,7 +41,13 @@
     "language_label": "Language",
     "language_subtitle": "Choose your preferred language",
     "english": "English",
-    "bangla": "বাংলা"
+    "bangla": "বাংলা",
+    "debug_title": "Demo & Test Controls",
+    "debug_subtitle": "Trigger states deterministically for testing",
+    "debug_fail_load": "Fail next notice load",
+    "debug_fail_save": "Fail next read/unread save",
+    "debug_empty_load": "Simulate empty notice list",
+    "debug_reset_read": "Reset read states"
   },
   "screens": {
     "home": "This is Home Screen",

@@ -4,10 +4,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/localization/locale_keys.g.dart';
-
 import '../../../../core/utils/constants/app_sizer.dart';
 import '../../../../core/utils/constants/app_spacing.dart';
 import '../../../../core/utils/theme/custom_themes/app_color_extension.dart';
+import '../../data/models/notice_model.dart';
 import '../providers/notice_board_provider.dart';
 import '../widgets/notice_card.dart';
 import '../widgets/notice_empty_state.dart';
@@ -20,6 +20,94 @@ import '../widgets/notice_settings_sheet.dart';
 class NoticeBoardScreen extends ConsumerWidget {
   const NoticeBoardScreen({super.key});
 
+  void _handleSwipeToggle(
+    BuildContext context,
+    NoticeBoard notifier,
+    NoticeModel notice,
+  ) {
+    final targetReadState = !notice.isRead;
+    final messenger = ScaffoldMessenger.of(context);
+
+    messenger.hideCurrentSnackBar();
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(
+          targetReadState
+              ? LocaleKeys.notice_board_marked_read_undo.tr()
+              : LocaleKeys.notice_board_marked_unread_undo.tr(),
+        ),
+        duration: const Duration(seconds: 4),
+        action: SnackBarAction(
+          label: LocaleKeys.common_undo.tr(),
+          onPressed: () {
+            notifier.toggleReadStatus(notice.id, markAsRead: !targetReadState);
+          },
+        ),
+      ),
+    );
+
+    notifier.toggleReadStatus(notice.id, markAsRead: targetReadState).then((
+      success,
+    ) {
+      if (!success) {
+        messenger.hideCurrentSnackBar();
+      }
+    });
+  }
+
+  Widget _buildSwipeBackground(
+    BuildContext context, {
+    required bool markAsRead,
+    required Alignment alignment,
+  }) {
+    final colorScheme = context.colorScheme;
+    final isLeft = alignment == Alignment.centerLeft;
+
+    return Container(
+      alignment: alignment,
+      padding: EdgeInsets.symmetric(horizontal: AppSpacing.lgW),
+      decoration: BoxDecoration(
+        color: colorScheme.primary.withValues(alpha: 0.12),
+        borderRadius: AppSpacing.borderRadiusLg,
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (isLeft) ...[
+            Icon(
+              markAsRead
+                  ? Icons.mark_email_read_outlined
+                  : Icons.mark_email_unread_outlined,
+              size: 20.r,
+              color: colorScheme.primary,
+            ),
+            AppSpacing.gapW8,
+          ],
+          Text(
+            markAsRead
+                ? LocaleKeys.notice_board_swipe_mark_read.tr()
+                : LocaleKeys.notice_board_swipe_mark_unread.tr(),
+            style: GoogleFonts.inter(
+              fontSize: 13.5.sp,
+              fontWeight: FontWeight.w600,
+              color: colorScheme.primary,
+            ),
+          ),
+          if (!isLeft) ...[
+            AppSpacing.gapW8,
+            Icon(
+              markAsRead
+                  ? Icons.mark_email_read_outlined
+                  : Icons.mark_email_unread_outlined,
+              size: 20.r,
+              color: colorScheme.primary,
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(noticeBoardProvider);
@@ -29,6 +117,7 @@ class NoticeBoardScreen extends ConsumerWidget {
     final appColors = context.appColors;
     final showLoadedControls =
         !state.isLoading && !state.hasLoadError && state.notices.isNotEmpty;
+    final canMarkAllRead = state.hasUnread && !state.isMarkingAllRead;
 
     return Scaffold(
       body: SafeArea(
@@ -61,8 +150,9 @@ class NoticeBoardScreen extends ConsumerWidget {
                         children: [
                           if (showLoadedControls) ...[
                             GestureDetector(
-                              onTap:
-                                  state.hasUnread ? notifier.markAllRead : null,
+                              onTap: canMarkAllRead
+                                  ? notifier.markAllRead
+                                  : null,
                               behavior: HitTestBehavior.opaque,
                               child: Padding(
                                 padding: EdgeInsets.symmetric(
@@ -73,7 +163,7 @@ class NoticeBoardScreen extends ConsumerWidget {
                                   style: GoogleFonts.inter(
                                     fontSize: 14.sp,
                                     fontWeight: FontWeight.w600,
-                                    color: state.hasUnread
+                                    color: canMarkAllRead
                                         ? colorScheme.primary
                                         : appColors.mutedText,
                                   ),
@@ -103,6 +193,7 @@ class NoticeBoardScreen extends ConsumerWidget {
                     padding: AppSpacing.screenHorizontal,
                     child: NoticeFilterChips(
                       selectedFilter: state.selectedFilter,
+                      unreadCount: state.unreadCount,
                       onSelected: notifier.selectFilter,
                     ),
                   ),
@@ -112,10 +203,30 @@ class NoticeBoardScreen extends ConsumerWidget {
                   child: state.isLoading
                       ? const NoticeLoadingSkeleton()
                       : state.hasLoadError
-                          ? NoticeErrorState(onRetry: notifier.retryLoad)
-                          : filteredNotices.isEmpty
-                              ? const NoticeEmptyState()
+                      ? NoticeErrorState(onRetry: notifier.retryLoad)
+                      : RefreshIndicator(
+                          onRefresh: notifier.refreshNotices,
+                          color: colorScheme.primary,
+                          child: filteredNotices.isEmpty
+                              ? LayoutBuilder(
+                                  builder: (context, constraints) =>
+                                      SingleChildScrollView(
+                                        physics:
+                                            const AlwaysScrollableScrollPhysics(),
+                                        child: ConstrainedBox(
+                                          constraints: BoxConstraints(
+                                            minHeight: constraints.maxHeight,
+                                          ),
+                                          child: NoticeEmptyState(
+                                            selectedFilter:
+                                                state.selectedFilter,
+                                          ),
+                                        ),
+                                      ),
+                                )
                               : ListView.separated(
+                                  physics:
+                                      const AlwaysScrollableScrollPhysics(),
                                   padding: AppSpacing.listPadding(
                                     hasBanner: state.errorMessage != null,
                                   ),
@@ -123,15 +234,39 @@ class NoticeBoardScreen extends ConsumerWidget {
                                   separatorBuilder: (_, _) => AppSpacing.gapH12,
                                   itemBuilder: (context, index) {
                                     final notice = filteredNotices[index];
-                                    return NoticeCard(
-                                      notice: notice,
-                                      isExpanded:
-                                          state.expandedNoticeId == notice.id,
-                                      onTap: () =>
-                                          notifier.toggleNotice(notice.id),
+                                    return Dismissible(
+                                      key: ValueKey('notice_${notice.id}'),
+                                      direction: DismissDirection.horizontal,
+                                      background: _buildSwipeBackground(
+                                        context,
+                                        markAsRead: !notice.isRead,
+                                        alignment: Alignment.centerLeft,
+                                      ),
+                                      secondaryBackground:
+                                          _buildSwipeBackground(
+                                            context,
+                                            markAsRead: !notice.isRead,
+                                            alignment: Alignment.centerRight,
+                                          ),
+                                      confirmDismiss: (_) async {
+                                        _handleSwipeToggle(
+                                          context,
+                                          notifier,
+                                          notice,
+                                        );
+                                        return false;
+                                      },
+                                      child: NoticeCard(
+                                        notice: notice,
+                                        isExpanded:
+                                            state.expandedNoticeId == notice.id,
+                                        onTap: () =>
+                                            notifier.toggleNotice(notice.id),
+                                      ),
                                     );
                                   },
                                 ),
+                        ),
                 ),
               ],
             ),

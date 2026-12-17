@@ -9,10 +9,7 @@ import '../../../../core/utils/constants/app_spacing.dart';
 import '../../../../core/utils/theme/custom_themes/app_color_extension.dart';
 
 class NoticeErrorState extends StatelessWidget {
-  const NoticeErrorState({
-    super.key,
-    required this.onRetry,
-  });
+  const NoticeErrorState({super.key, required this.onRetry});
 
   final VoidCallback onRetry;
 

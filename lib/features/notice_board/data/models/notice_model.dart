@@ -17,7 +17,8 @@ enum NoticeFilter {
   all(LocaleKeys.notice_board_filters_all),
   unread(LocaleKeys.notice_board_filters_unread),
   exams(LocaleKeys.notice_board_filters_exams),
-  classes(LocaleKeys.notice_board_filters_classes);
+  classes(LocaleKeys.notice_board_filters_classes),
+  general(LocaleKeys.notice_board_filters_general);
 
   const NoticeFilter(this.labelKey);
   final String labelKey;
@@ -50,6 +51,7 @@ abstract class NoticeModel with _$NoticeModel {
     required bool isRead,
     @Default('') String titleBn,
     @Default('') String bodyBn,
+    @Default('') String attachmentUrl,
   }) = _NoticeModel;
 
   factory NoticeModel.fromJson(Map<String, dynamic> json) {
@@ -62,6 +64,7 @@ abstract class NoticeModel with _$NoticeModel {
       timeLabel: _formatPublishedAt(json['published_at'] as String? ?? ''),
       category: _parseCategory(json['category'] as String? ?? ''),
       isRead: json['is_read'] as bool? ?? false,
+      attachmentUrl: json['attachment_url'] as String? ?? '',
     );
   }
 
