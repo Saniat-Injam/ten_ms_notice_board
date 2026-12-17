@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:ten_ms_notice_board/features/splash/presentation/widgets/splash_logo_preloader.dart';
 
 import 'my_app.dart';
 import 'core/localization/app_localization.dart';
@@ -30,6 +31,9 @@ void main() async {
   // await firebaseMessagingService.init(
   //   localNotificationService: localNotificationService,
   // );
+
+  // Preload splash logo.
+  await SplashLogoPreloader.preload();
 
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
 
