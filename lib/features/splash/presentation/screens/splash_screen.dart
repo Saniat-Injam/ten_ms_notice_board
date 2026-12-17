@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:ten_ms_notice_board/features/splash/presentation/providers/splash_notifier.dart';
 
 import '../../../../core/utils/constants/app_colors.dart';
 import '../../../../core/utils/constants/app_spacing.dart';
 import '../../../../core/utils/constants/logo_paths.dart';
-import '../providers/splash_provider.dart';
 
 class SplashScreen extends ConsumerWidget {
   const SplashScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    ref.watch(splashControllerProvider);
+    ref.watch(splashProvider);
 
     return Scaffold(
       body: Container(

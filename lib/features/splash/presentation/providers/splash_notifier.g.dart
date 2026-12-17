@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'splash_controller.dart';
+part of 'splash_notifier.dart';
 
 // **************************************************************************
 // RiverpodGenerator
@@ -9,28 +9,28 @@ part of 'splash_controller.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 
-@ProviderFor(SplashController)
-final splashControllerProvider = SplashControllerProvider._();
+@ProviderFor(SplashNotifier)
+final splashProvider = SplashNotifierProvider._();
 
-final class SplashControllerProvider
-    extends $NotifierProvider<SplashController, void> {
-  SplashControllerProvider._()
+final class SplashNotifierProvider
+    extends $NotifierProvider<SplashNotifier, void> {
+  SplashNotifierProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
-        name: r'splashControllerProvider',
+        name: r'splashProvider',
         isAutoDispose: true,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
 
   @override
-  String debugGetCreateSourceHash() => _$splashControllerHash();
+  String debugGetCreateSourceHash() => _$splashNotifierHash();
 
   @$internal
   @override
-  SplashController create() => SplashController();
+  SplashNotifier create() => SplashNotifier();
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(void value) {
@@ -41,9 +41,9 @@ final class SplashControllerProvider
   }
 }
 
-String _$splashControllerHash() => r'c7935a9576d35d56762a84a4d70a43739bd6779c';
+String _$splashNotifierHash() => r'42a985a137ae8a1c2b737d1f421497ba33445bf0';
 
-abstract class _$SplashController extends $Notifier<void> {
+abstract class _$SplashNotifier extends $Notifier<void> {
   void build();
   @$mustCallSuper
   @override
