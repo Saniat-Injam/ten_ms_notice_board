@@ -10,7 +10,9 @@ An EdTech Platform that gives digital experien of a school to students, parents 
 
 ## Demo
 
-<video src="assets/videos/10ms_with_bg_music.mp4" controls muted></video>
+<video src="https://raw.githubusercontent.com/Saniat-Injam/ten_ms_notice_board/main/assets/videos/10ms_with_bg_music.mp4" controls muted playsinline width="100%"></video>
+
+[Open or download the demo video](https://github.com/Saniat-Injam/ten_ms_notice_board/blob/main/assets/videos/10ms_with_bg_music.mp4)
 
 # Getting Started
 
