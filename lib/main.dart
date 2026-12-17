@@ -46,11 +46,11 @@ void main() async {
       fallbackLocale: AppLocalization.fallbackLocale,
       useFallbackTranslations: true,
       saveLocale: true,
-      // child: const ProviderScope(child: MyApp()),
-      child: DevicePreview(
-        enabled: !kReleaseMode,
-        builder: (context) => const ProviderScope(child: MyApp()),
-      ),
+      child: const ProviderScope(child: MyApp()),
+      // child: DevicePreview(
+      //   enabled: !kReleaseMode,
+      //   builder: (context) => const ProviderScope(child: MyApp()),
+      // ),
     ),
   );
   // runApp(
