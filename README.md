@@ -8,6 +8,10 @@ An EdTech Platform that gives digital experien of a school to students, parents 
 | --- | --- | --- | --- | --- |
 | ![Splash screen](assets/screenshots/splash.png) | ![Notice board - Light mode loading](assets/screenshots/notices-light-loading.png) | ![Notice board - Dark mode loading](assets/screenshots/notices-dark-loading.png) | ![Notice board - Light mode](assets/screenshots/notices-light.png) | ![Notice board - Dark mode](assets/screenshots/notices-dark.png) |
 
+## Demo
+
+<video src="assets/videos/10ms_with_bg_music.mp4" controls muted></video>
+
 # Getting Started
 
 ## Installation commands for Riverpod
