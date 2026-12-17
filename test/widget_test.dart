@@ -5,27 +5,29 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ten_ms_notice_board/core/common/screens/error_screen.dart';
 import 'package:ten_ms_notice_board/core/utils/constants/app_sizer.dart';
 import 'package:ten_ms_notice_board/features/notice_board/presentation/screens/notice_board_screen.dart';
-import 'package:ten_ms_notice_board/features/splash_screen/presentation/screens/splash_screen.dart';
+import 'package:ten_ms_notice_board/features/splash/presentation/screens/splash_screen.dart';
 import 'package:ten_ms_notice_board/my_app.dart';
 
 void main() {
-  testWidgets('App starts on SplashScreen with logo and spinner, then navigates',
-      (WidgetTester tester) async {
-    await tester.pumpWidget(const ProviderScope(child: MyApp()));
-    await tester.pump();
+  testWidgets(
+    'App starts on SplashScreen with logo and spinner, then navigates',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(const ProviderScope(child: MyApp()));
+      await tester.pump();
 
-    expect(find.byType(SplashScreen), findsOneWidget);
-    expect(find.byType(Image), findsOneWidget);
-    expect(find.byType(SpinKitFadingCircle), findsOneWidget);
-    expect(find.byType(ErrorScreen), findsNothing);
-    expect(SizeUtils.scaleWidth, greaterThan(0));
-    expect(SizeUtils.scaleHeight, greaterThan(0));
-    expect(SizeUtils.radius, greaterThan(0));
+      expect(find.byType(SplashScreen), findsOneWidget);
+      expect(find.byType(Image), findsOneWidget);
+      expect(find.byType(SpinKitFadingCircle), findsOneWidget);
+      expect(find.byType(ErrorScreen), findsNothing);
+      expect(SizeUtils.scaleWidth, greaterThan(0));
+      expect(SizeUtils.scaleHeight, greaterThan(0));
+      expect(SizeUtils.radius, greaterThan(0));
 
-    await tester.pump(const Duration(milliseconds: 23000));
-    await tester.pump(const Duration(milliseconds: 500));
+      await tester.pump(const Duration(milliseconds: 23000));
+      await tester.pump(const Duration(milliseconds: 500));
 
-    expect(find.byType(NoticeBoardScreen), findsOneWidget);
-    expect(find.byType(ErrorScreen), findsNothing);
-  });
+      expect(find.byType(NoticeBoardScreen), findsOneWidget);
+      expect(find.byType(ErrorScreen), findsNothing);
+    },
+  );
 }

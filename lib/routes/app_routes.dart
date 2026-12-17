@@ -7,7 +7,7 @@ import '../features/authentication/presentation/screens/login_screen.dart';
 import '../features/authentication/presentation/screens/sign_up_screen.dart';
 import '../features/home/presentation/screens/home_screen.dart';
 import '../features/notice_board/presentation/screens/notice_board_screen.dart';
-import '../features/splash_screen/presentation/screens/splash_screen.dart';
+import '../features/splash/presentation/screens/splash_screen.dart';
 
 part 'app_routes.g.dart';
 
