@@ -153,4 +153,20 @@ Implement a fake API using Dio MockAdapter, following all the specified endpoint
 14. 
 Intentionally add a mock delay so that users can understand that the data is being fetched.
 
+15. 
+Implement a production-ready localization architecture using `easy_localization` with Riverpod and GoRouter.
+
+1. Maintain my existing project architecture and folder structure.
+2. Keep localization Dart files under `lib/core/localization/` and JSON translation files under `assets/translations/`.
+3. Support **English (`en`) and Bangla (`bn`)** using `en.json` and `bn.json`.
+4. Configure EasyLocalization correctly with `ProviderScope` and `MaterialApp.router`.
+5. Use EasyLocalization for locale switching and persistence. Do not use GetX or duplicate locale state in Riverpod.
+6. Generate type-safe translation keys; do not maintain keys manually.
+7. Support English LTR and Bangla LTR correctly.
+8. Implement language switching within my existing Settings feature and design system.
+9. Ensure translation keys are synchronized, fallback works correctly, and no user-facing strings are hardcoded.
+
+Follow Flutter, Riverpod, and clean architecture best practices. Avoid unnecessary abstractions, duplicated state, and unnecessary files. Preserve my existing code quality and folder structure.
+
+[my_rules.md](file;file:///d%3A/ten_ms_notice_board/.agents/rules/my_rules.md) 
 
