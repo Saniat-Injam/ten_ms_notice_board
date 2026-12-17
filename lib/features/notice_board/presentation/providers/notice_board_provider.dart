@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../../../core/localization/locale_keys.g.dart';
 import '../../../../core/services/api_services/network_caller.dart';
 import '../../../../core/services/api_services/notice_mock_adapter.dart';
 import '../../../../core/utils/constants/app_urls.dart';
@@ -169,7 +170,7 @@ class NoticeBoard extends _$NoticeBoard {
       // Rollback optimistic read state if saving fails.
       state = state.copyWith(
         notices: previousNotices,
-        errorMessage: "Couldn't mark as read",
+        errorMessage: LocaleKeys.notice_board_mark_read_error,
         failedNoticeId: noticeId,
         failedMarkAll: false,
       );
@@ -198,7 +199,7 @@ class NoticeBoard extends _$NoticeBoard {
       // Rollback optimistic update if saving fails.
       state = state.copyWith(
         notices: previousNotices,
-        errorMessage: "Couldn't mark as read",
+        errorMessage: LocaleKeys.notice_board_mark_read_error,
         failedNoticeId: null,
         failedMarkAll: true,
       );

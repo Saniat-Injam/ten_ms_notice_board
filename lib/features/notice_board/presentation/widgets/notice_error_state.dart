@@ -1,5 +1,8 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+
+import '../../../../core/localization/locale_keys.g.dart';
 
 import '../../../../core/utils/constants/app_sizer.dart';
 import '../../../../core/utils/constants/app_spacing.dart';
@@ -39,7 +42,7 @@ class NoticeErrorState extends StatelessWidget {
             ),
             AppSpacing.gapH18,
             Text(
-              "Couldn't load notices",
+              LocaleKeys.notice_board_error_title.tr(),
               textAlign: TextAlign.center,
               style: GoogleFonts.inter(
                 fontSize: 18.sp,
@@ -50,7 +53,7 @@ class NoticeErrorState extends StatelessWidget {
             ),
             AppSpacing.gapH8,
             Text(
-              'Check your connection and try\nagain.',
+              LocaleKeys.notice_board_error_subtitle.tr(),
               textAlign: TextAlign.center,
               style: GoogleFonts.inter(
                 fontSize: 14.5.sp,
@@ -69,7 +72,7 @@ class NoticeErrorState extends StatelessWidget {
                 child: Padding(
                   padding: AppSpacing.retryButtonPadding,
                   child: Text(
-                    'Retry',
+                    LocaleKeys.common_retry.tr(),
                     style: GoogleFonts.inter(
                       fontSize: 14.5.sp,
                       fontWeight: FontWeight.w600,

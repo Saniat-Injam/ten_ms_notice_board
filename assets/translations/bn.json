@@ -1,0 +1,40 @@
+{
+  "common": {
+    "retry": "আবার চেষ্টা করুন",
+    "retry_upper": "আবার চেষ্টা",
+    "error_screen": "ত্রুটি স্ক্রিন"
+  },
+  "notice_board": {
+    "title": "নোটিশ",
+    "mark_all_read": "সব পঠিত চিহ্নিত করুন",
+    "new_badge": "নতুন",
+    "empty_title": "এখনও কোনো নোটিশ নেই",
+    "empty_subtitle": "আপনার স্কুলের নতুন নোটিশ\nএখানে দেখা যাবে",
+    "error_title": "নোটিশ লোড করা যায়নি",
+    "error_subtitle": "আপনার সংযোগ পরীক্ষা করে\nআবার চেষ্টা করুন।",
+    "mark_read_error": "পঠিত হিসেবে চিহ্নিত করা যায়নি",
+    "filters": {
+      "all": "সব",
+      "unread": "অপঠিত",
+      "exams": "পরীক্ষা",
+      "classes": "ক্লাস"
+    },
+    "categories": {
+      "exams": "পরীক্ষা",
+      "classes": "ক্লাস",
+      "general": "সাধারণ"
+    }
+  },
+  "settings": {
+    "title": "সেটিংস",
+    "language_label": "ভাষা",
+    "language_subtitle": "আপনার পছন্দের ভাষা নির্বাচন করুন",
+    "english": "English",
+    "bangla": "বাংলা"
+  },
+  "screens": {
+    "home": "এটি হোম স্ক্রিন",
+    "login": "এটি লগইন স্ক্রিন",
+    "sign_up": "এটি সাইন-আপ স্ক্রিন"
+  }
+}

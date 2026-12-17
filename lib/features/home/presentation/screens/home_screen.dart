@@ -1,7 +1,9 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/common/widgets/custom_text.dart';
+import '../../../../core/localization/locale_keys.g.dart';
 import '../../../../core/utils/constants/app_spacing.dart';
 
 class HomeScreen extends ConsumerWidget {
@@ -13,8 +15,8 @@ class HomeScreen extends ConsumerWidget {
       body: SafeArea(
         child: Padding(
           padding: AppSpacing.screenPadding,
-          child: const Center(
-            child: CustomText(text: 'This is Home Screen'),
+          child: Center(
+            child: CustomText(text: LocaleKeys.screens_home.tr()),
           ),
         ),
       ),

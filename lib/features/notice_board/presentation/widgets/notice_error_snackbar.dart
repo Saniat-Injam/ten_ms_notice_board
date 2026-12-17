@@ -1,5 +1,8 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+
+import '../../../../core/localization/locale_keys.g.dart';
 
 import '../../../../core/utils/constants/app_sizer.dart';
 import '../../../../core/utils/constants/app_spacing.dart';
@@ -37,7 +40,7 @@ class NoticeErrorBanner extends StatelessWidget {
         children: [
           Expanded(
             child: Text(
-              message,
+              message.tr(),
               style: GoogleFonts.inter(
                 fontSize: 13.5.sp,
                 fontWeight: FontWeight.w500,
@@ -52,7 +55,7 @@ class NoticeErrorBanner extends StatelessWidget {
             child: Padding(
               padding: AppSpacing.bannerActionPadding,
               child: Text(
-                'RETRY',
+                LocaleKeys.common_retry_upper.tr(),
                 style: GoogleFonts.inter(
                   fontSize: 13.sp,
                   fontWeight: FontWeight.w700,

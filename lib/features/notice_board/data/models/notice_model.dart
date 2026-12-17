@@ -1,29 +1,45 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import '../../../../core/localization/locale_keys.g.dart';
+
 part 'notice_model.freezed.dart';
 
 enum NoticeCategory {
-  exams('Exams'),
-  classes('Classes'),
-  general('General');
+  exams(LocaleKeys.notice_board_categories_exams),
+  classes(LocaleKeys.notice_board_categories_classes),
+  general(LocaleKeys.notice_board_categories_general);
 
-  const NoticeCategory(this.label);
-  final String label;
+  const NoticeCategory(this.labelKey);
+  final String labelKey;
 }
 
 enum NoticeFilter {
-  all('All'),
-  unread('Unread'),
-  exams('Exams'),
-  classes('Classes');
+  all(LocaleKeys.notice_board_filters_all),
+  unread(LocaleKeys.notice_board_filters_unread),
+  exams(LocaleKeys.notice_board_filters_exams),
+  classes(LocaleKeys.notice_board_filters_classes);
 
-  const NoticeFilter(this.label);
-  final String label;
+  const NoticeFilter(this.labelKey);
+  final String labelKey;
 }
 
 @freezed
 abstract class NoticeModel with _$NoticeModel {
   const NoticeModel._();
+
+  String localizedTitle(String languageCode) {
+    if (languageCode == 'bn' && titleBn.isNotEmpty) {
+      return titleBn;
+    }
+    return title;
+  }
+
+  String localizedBody(String languageCode) {
+    if (languageCode == 'bn' && bodyBn.isNotEmpty) {
+      return bodyBn;
+    }
+    return body;
+  }
 
   const factory NoticeModel({
     required String id,

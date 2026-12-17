@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -39,7 +40,7 @@ class NoticeFilterChips extends StatelessWidget {
             child: Padding(
               padding: AppSpacing.chipPadding,
               child: Text(
-                filter.label,
+                filter.labelKey.tr(),
                 style: GoogleFonts.inter(
                   fontSize: 13.5.sp,
                   fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,

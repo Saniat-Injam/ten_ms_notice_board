@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ten_ms_notice_board/routes/app_routes.dart';
@@ -16,6 +17,9 @@ class MyApp extends ConsumerWidget {
 
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
+      localizationsDelegates: context.localizationDelegates,
+      supportedLocales: context.supportedLocales,
+      locale: context.locale,
       themeMode: ThemeMode.system,
       theme: ThemeHelper.getLightTheme().copyWith(
         pageTransitionsTheme: PlatformUtils.fadePageTransitionsTheme,

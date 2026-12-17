@@ -1,5 +1,8 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+
+import '../../../../core/localization/locale_keys.g.dart';
 
 import '../../../../core/utils/constants/app_sizer.dart';
 import '../../../../core/utils/constants/app_spacing.dart';
@@ -31,6 +34,7 @@ class NoticeCard extends StatelessWidget {
     final isRead = notice.isRead;
     final colorScheme = context.colorScheme;
     final appColors = context.appColors;
+    final languageCode = context.locale.languageCode;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -73,7 +77,7 @@ class NoticeCard extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          notice.title,
+                          notice.localizedTitle(languageCode),
                           style: GoogleFonts.inter(
                             fontSize: 15.sp,
                             fontWeight:
@@ -86,7 +90,7 @@ class NoticeCard extends StatelessWidget {
                         ),
                         AppSpacing.gapH4,
                         Text(
-                          '${notice.timeLabel} · ${notice.category.label}',
+                          '${notice.timeLabel} · ${notice.category.labelKey.tr()}',
                           style: GoogleFonts.inter(
                             fontSize: 13.sp,
                             fontWeight: FontWeight.w400,
@@ -102,7 +106,7 @@ class NoticeCard extends StatelessWidget {
                   if (!isRead) ...[
                     AppSpacing.gapW12,
                     Text(
-                      'New',
+                      LocaleKeys.notice_board_new_badge.tr(),
                       style: GoogleFonts.inter(
                         fontSize: 13.sp,
                         fontWeight: FontWeight.w600,
@@ -130,7 +134,7 @@ class NoticeCard extends StatelessWidget {
                       border: Border.all(color: appColors.unreadBorder),
                     ),
                     child: Text(
-                      notice.body,
+                      notice.localizedBody(languageCode),
                       style: GoogleFonts.inter(
                         fontSize: 13.5.sp,
                         fontWeight: FontWeight.w400,

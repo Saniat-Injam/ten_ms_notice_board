@@ -1,7 +1,13 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shimmer/shimmer.dart';
+import 'package:ten_ms_notice_board/core/localization/app_localization.dart';
 import 'package:ten_ms_notice_board/core/utils/constants/app_sizer.dart';
 import 'package:ten_ms_notice_board/core/utils/theme/theme.dart';
 import 'package:ten_ms_notice_board/features/notice_board/data/models/notice_model.dart';
@@ -31,26 +37,53 @@ class _FakeNoticeRepository extends NoticeRepository {
   }
 }
 
+class _TestAssetLoader extends AssetLoader {
+  const _TestAssetLoader();
+
+  @override
+  Future<Map<String, dynamic>?> load(String path, Locale locale) async {
+    final file = File('$path/${locale.languageCode}.json');
+    return jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
+  }
+}
+
 Widget _wrapWithApp(NoticeRepository repository, {ThemeMode mode = ThemeMode.light}) {
-  return ProviderScope(
-    overrides: [
-      noticeRepositoryProvider.overrideWithValue(repository),
-    ],
-    child: MaterialApp(
-      themeMode: mode,
-      theme: AppTheme.lightTheme,
-      darkTheme: AppTheme.darkTheme,
-      home: Sizer(
-        builder: (context, orientation, deviceType) => const NoticeBoardScreen(),
+  return EasyLocalization(
+    supportedLocales: AppLocalization.supportedLocales,
+    path: AppLocalization.translationsPath,
+    fallbackLocale: AppLocalization.fallbackLocale,
+    useFallbackTranslations: true,
+    assetLoader: const _TestAssetLoader(),
+    child: Builder(
+      builder: (context) => ProviderScope(
+        overrides: [
+          noticeRepositoryProvider.overrideWithValue(repository),
+        ],
+        child: MaterialApp(
+          localizationsDelegates: context.localizationDelegates,
+          supportedLocales: context.supportedLocales,
+          locale: context.locale,
+          themeMode: mode,
+          theme: AppTheme.lightTheme,
+          darkTheme: AppTheme.darkTheme,
+          home: Sizer(
+            builder: (context, orientation, deviceType) =>
+                const NoticeBoardScreen(),
+          ),
+        ),
       ),
     ),
   );
 }
 
-void main() {
+Future<void> main() async {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  SharedPreferences.setMockInitialValues({});
+  await EasyLocalization.ensureInitialized();
   testWidgets('NoticeBoardScreen shows Shimmer loading for 5s then Empty state',
       (WidgetTester tester) async {
     await tester.pumpWidget(_wrapWithApp(_FakeNoticeRepository(notices: [])));
+    await tester.pump();
     await tester.pump();
 
     expect(find.text('Notices'), findsOneWidget);
@@ -70,6 +103,7 @@ void main() {
     await tester.pumpWidget(
       _wrapWithApp(_FakeNoticeRepository(shouldFail: true)),
     );
+    await tester.pump();
     await tester.pump();
 
     expect(find.byType(NoticeLoadingSkeleton), findsOneWidget);

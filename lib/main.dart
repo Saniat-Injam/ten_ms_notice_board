@@ -1,16 +1,19 @@
 import 'package:device_preview/device_preview.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'my_app.dart';
+import 'core/localization/app_localization.dart';
 import 'core/utils/logging/logger_for_main.dart';
 
 // import 'package:notification_services_android_ios/firebase_options.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await EasyLocalization.ensureInitialized();
 
   // -*-*- Load environment variables -*-*-
   // await dotenv.load(fileName: '.env'); // Must need to initialize before Firebase
@@ -32,11 +35,24 @@ void main() async {
 
   Logger.init(kReleaseMode ? LogMode.live : LogMode.debug);
 
-  // runApp(const ProviderScope(child: MyApp()));
   runApp(
-    DevicePreview(
-      enabled: !kReleaseMode,
-      builder: (context) => const ProviderScope(child: MyApp()),
+    EasyLocalization(
+      supportedLocales: AppLocalization.supportedLocales,
+      path: AppLocalization.translationsPath,
+      fallbackLocale: AppLocalization.fallbackLocale,
+      useFallbackTranslations: true,
+      saveLocale: true,
+      // child: const ProviderScope(child: MyApp()),
+      child: DevicePreview(
+        enabled: !kReleaseMode,
+        builder: (context) => const ProviderScope(child: MyApp()),
+      ),
     ),
   );
+  // runApp(
+  //   DevicePreview(
+  //     enabled: !kReleaseMode,
+  //     builder: (context) => const ProviderScope(child: MyApp()),
+  //   ),
+  // );
 }

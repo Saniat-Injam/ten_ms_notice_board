@@ -1,5 +1,8 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+
+import '../../../../core/localization/locale_keys.g.dart';
 
 import '../../../../core/utils/constants/app_sizer.dart';
 import '../../../../core/utils/constants/app_spacing.dart';
@@ -34,7 +37,7 @@ class NoticeEmptyState extends StatelessWidget {
             ),
             AppSpacing.gapH18,
             Text(
-              'No notices yet',
+              LocaleKeys.notice_board_empty_title.tr(),
               textAlign: TextAlign.center,
               style: GoogleFonts.inter(
                 fontSize: 18.sp,
@@ -45,7 +48,7 @@ class NoticeEmptyState extends StatelessWidget {
             ),
             AppSpacing.gapH8,
             Text(
-              'New notices from your school\nshow up here',
+              LocaleKeys.notice_board_empty_subtitle.tr(),
               textAlign: TextAlign.center,
               style: GoogleFonts.inter(
                 fontSize: 14.5.sp,
