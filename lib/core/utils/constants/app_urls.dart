@@ -1,8 +1,8 @@
 class AppUrls {
   AppUrls._();
 
-  // static const String _baseUrl = 'https://employee-beryl.vercel.app/api/v1';
-  // static const String login = '$_baseUrl/auth/login';
-
-
+  static const String baseUrl = 'https://mock.tenms.local/api';
+  static const String notices = '/notices';
+  static String markNoticeRead(String id) => '/notices/$id/read';
+  static const String markAllNoticesRead = '/notices/read-all';
 }

@@ -1,84 +1,92 @@
-import 'package:shared_preferences/shared_preferences.dart';
-
+import '../../../../core/services/api_services/network_caller.dart';
+import '../../../../core/services/api_services/notice_mock_adapter.dart';
+import '../../../../core/utils/constants/app_urls.dart';
 import '../models/notice_model.dart';
 
 class NoticeRepository {
-  static const String _readIdsKey = 'notice_board_read_ids';
+  NoticeRepository({NetworkCaller? networkCaller})
+    : _networkCaller =
+          networkCaller ??
+          NetworkCaller(
+            baseUrl: AppUrls.baseUrl,
+            httpClientAdapter: NoticeMockAdapter(),
+          );
 
-  static const List<NoticeModel> _defaultNotices = [
-    NoticeModel(
-      id: 'notice_1',
-      title: 'Exam routine published',
-      body:
-          'The upcoming mid-term exam routine has been published. Please check your batch schedule, room assignments, and reporting time at least 30 minutes before each paper.',
-      timeLabel: '2 h ago',
-      category: NoticeCategory.exams,
-      isRead: false,
-    ),
-    NoticeModel(
-      id: 'notice_2',
-      title: 'New live class added',
-      body:
-          'A new live revision session for Physics Chapter 4 has been added to your class calendar for tomorrow at 7:00 PM. Join on time for the Q&A segment.',
-      timeLabel: 'Yesterday',
-      category: NoticeCategory.classes,
-      isRead: false,
-    ),
-    NoticeModel(
-      id: 'notice_3',
-      title: 'Holiday notice',
-      body:
-          'All regular classes and doubt-solving sessions will remain closed this Friday on account of the public holiday. Recorded lectures will remain accessible.',
-      timeLabel: 'Mon',
-      category: NoticeCategory.general,
-      isRead: true,
-    ),
-    NoticeModel(
-      id: 'notice_4',
-      title: 'Fee reminder',
-      body:
-          'This is a friendly reminder to clear your monthly tuition fee before the 10th of this month to avoid any interruption in course access.',
-      timeLabel: 'Sun',
-      category: NoticeCategory.general,
-      isRead: true,
-    ),
-  ];
+  final NetworkCaller _networkCaller;
 
   Future<List<NoticeModel>> fetchNotices() async {
-    await Future<void>.delayed(const Duration(seconds: 5));
-    final prefs = await SharedPreferences.getInstance();
-    final savedReadIds = prefs.getStringList(_readIdsKey);
-    if (savedReadIds == null) {
-      return _defaultNotices;
+    final response = await _networkCaller.getRequest(
+      AppUrls.notices,
+      requiresAuth: false,
+    );
+    if (!response.isSuccess) {
+      throw Exception(
+        response.errorMessage.isNotEmpty
+            ? response.errorMessage
+            : "Couldn't load notices",
+      );
     }
 
-    final readSet = savedReadIds.toSet();
-    return _defaultNotices
-        .map((notice) => notice.copyWith(isRead: readSet.contains(notice.id)))
+    return _parseNoticeList(response.responseData);
+  }
+
+  Future<List<NoticeModel>> fetchUnreadNotices() async {
+    final response = await _networkCaller.getRequest(
+      AppUrls.notices,
+      queryParameters: const {'filter': 'unread'},
+      requiresAuth: false,
+    );
+    if (!response.isSuccess) {
+      throw Exception(
+        response.errorMessage.isNotEmpty
+            ? response.errorMessage
+            : "Couldn't load unread notices",
+      );
+    }
+
+    return _parseNoticeList(response.responseData);
+  }
+
+  List<NoticeModel> _parseNoticeList(dynamic data) {
+    if (data is! Map<String, dynamic>) {
+      throw Exception('Invalid response format');
+    }
+    final rawList = data['notices'];
+    if (rawList is! List) {
+      throw Exception('Missing notices list in response');
+    }
+
+    return rawList
+        .whereType<Map<String, dynamic>>()
+        .map(NoticeModel.fromJson)
         .toList();
   }
 
   Future<void> markAsRead(String noticeId) async {
-    final prefs = await SharedPreferences.getInstance();
-    final existing = prefs.getStringList(_readIdsKey) ??
-        _defaultNotices.where((n) => n.isRead).map((n) => n.id).toList();
-    if (!existing.contains(noticeId)) {
-      final updated = [...existing, noticeId];
-      final saved = await prefs.setStringList(_readIdsKey, updated);
-      if (!saved) {
-        throw Exception("Couldn't mark as read");
-      }
+    final response = await _networkCaller.postRequest(
+      AppUrls.markNoticeRead(noticeId),
+      requiresAuth: false,
+    );
+    if (!response.isSuccess) {
+      throw Exception(
+        response.errorMessage.isNotEmpty
+            ? response.errorMessage
+            : "Couldn't mark as read",
+      );
     }
   }
 
   Future<void> markAllAsRead(List<String> noticeIds) async {
-    final prefs = await SharedPreferences.getInstance();
-    final existing = prefs.getStringList(_readIdsKey) ??
-        _defaultNotices.where((n) => n.isRead).map((n) => n.id).toList();
-    final updated = {...existing, ...noticeIds}.toList();
-    final saved = await prefs.setStringList(_readIdsKey, updated);
-    if (!saved) {
-      throw Exception("Couldn't mark all as read");
+    final response = await _networkCaller.postRequest(
+      AppUrls.markAllNoticesRead,
+      requiresAuth: false,
+    );
+    if (!response.isSuccess) {
+      throw Exception(
+        response.errorMessage.isNotEmpty
+            ? response.errorMessage
+            : "Couldn't mark all as read",
+      );
     }
   }
 }

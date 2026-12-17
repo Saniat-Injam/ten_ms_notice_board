@@ -1,3 +1,7 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'notice_model.freezed.dart';
+
 enum NoticeCategory {
   exams('Exams'),
   classes('Classes'),
@@ -17,38 +21,52 @@ enum NoticeFilter {
   final String label;
 }
 
-class NoticeModel {
-  const NoticeModel({
-    required this.id,
-    required this.title,
-    required this.body,
-    required this.timeLabel,
-    required this.category,
-    required this.isRead,
-  });
+@freezed
+abstract class NoticeModel with _$NoticeModel {
+  const NoticeModel._();
 
-  final String id;
-  final String title;
-  final String body;
-  final String timeLabel;
-  final NoticeCategory category;
-  final bool isRead;
+  const factory NoticeModel({
+    required String id,
+    required String title,
+    required String body,
+    required String timeLabel,
+    required NoticeCategory category,
+    required bool isRead,
+    @Default('') String titleBn,
+    @Default('') String bodyBn,
+  }) = _NoticeModel;
 
-  NoticeModel copyWith({
-    String? id,
-    String? title,
-    String? body,
-    String? timeLabel,
-    NoticeCategory? category,
-    bool? isRead,
-  }) {
+  factory NoticeModel.fromJson(Map<String, dynamic> json) {
     return NoticeModel(
-      id: id ?? this.id,
-      title: title ?? this.title,
-      body: body ?? this.body,
-      timeLabel: timeLabel ?? this.timeLabel,
-      category: category ?? this.category,
-      isRead: isRead ?? this.isRead,
+      id: json['id'] as String? ?? '',
+      title: json['title_en'] as String? ?? '',
+      titleBn: json['title_bn'] as String? ?? '',
+      body: json['body_en'] as String? ?? '',
+      bodyBn: json['body_bn'] as String? ?? '',
+      timeLabel: _formatPublishedAt(json['published_at'] as String? ?? ''),
+      category: _parseCategory(json['category'] as String? ?? ''),
+      isRead: json['is_read'] as bool? ?? false,
     );
+  }
+
+  static NoticeCategory _parseCategory(String raw) {
+    return switch (raw.toLowerCase()) {
+      'exams' => NoticeCategory.exams,
+      'classes' => NoticeCategory.classes,
+      _ => NoticeCategory.general,
+    };
+  }
+
+  static String _formatPublishedAt(String raw) {
+    final parts = raw.split(':');
+    if (parts.length < 2) return raw;
+    final hour24 = int.tryParse(parts[0]);
+    final minute = int.tryParse(parts[1]);
+    if (hour24 == null || minute == null) return raw;
+
+    final period = hour24 >= 12 ? 'PM' : 'AM';
+    final hour12 = hour24 % 12 == 0 ? 12 : hour24 % 12;
+    final minuteStr = minute.toString().padLeft(2, '0');
+    return '$hour12:$minuteStr $period';
   }
 }

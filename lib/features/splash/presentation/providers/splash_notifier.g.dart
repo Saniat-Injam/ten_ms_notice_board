@@ -41,7 +41,7 @@ final class SplashNotifierProvider
   }
 }
 
-String _$splashNotifierHash() => r'42a985a137ae8a1c2b737d1f421497ba33445bf0';
+String _$splashNotifierHash() => r'201122b88c70aff1326a038c77270dcb00a6d98d';
 
 abstract class _$SplashNotifier extends $Notifier<void> {
   void build();

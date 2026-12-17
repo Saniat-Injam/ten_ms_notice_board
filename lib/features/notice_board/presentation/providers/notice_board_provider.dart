@@ -1,14 +1,29 @@
 import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../../../core/services/api_services/network_caller.dart';
+import '../../../../core/services/api_services/notice_mock_adapter.dart';
+import '../../../../core/utils/constants/app_urls.dart';
 import '../../data/models/notice_model.dart';
 import '../../data/repositories/notice_repository.dart';
 
 part 'notice_board_provider.g.dart';
 
 @riverpod
+NetworkCaller noticeNetworkCaller(Ref ref) {
+  final caller = NetworkCaller(
+    baseUrl: AppUrls.baseUrl,
+    httpClientAdapter: NoticeMockAdapter(),
+  );
+  ref.onDispose(caller.close);
+  return caller;
+}
+
+@riverpod
 NoticeRepository noticeRepository(Ref ref) {
-  return NoticeRepository();
+  return NoticeRepository(
+    networkCaller: ref.watch(noticeNetworkCallerProvider),
+  );
 }
 
 class NoticeBoardState {

@@ -38,6 +38,7 @@ class NetworkCaller {
     List<Interceptor> interceptors = const [],
     TokenProvider? tokenProvider,
     UnauthorizedCallback? onUnauthorized,
+    HttpClientAdapter? httpClientAdapter,
   }) : _dio =
            dio ??
            _buildDefaultDio(
@@ -50,6 +51,7 @@ class NetworkCaller {
              interceptors: interceptors,
              tokenProvider: tokenProvider,
              onUnauthorized: onUnauthorized,
+             httpClientAdapter: httpClientAdapter,
            );
 
   /// Exposes the underlying [Dio] client for advanced configuration if needed.
@@ -71,6 +73,7 @@ class NetworkCaller {
     required List<Interceptor> interceptors,
     required TokenProvider? tokenProvider,
     required UnauthorizedCallback? onUnauthorized,
+    HttpClientAdapter? httpClientAdapter,
   }) {
     final dio = Dio(
       BaseOptions(
@@ -83,6 +86,10 @@ class NetworkCaller {
         headers: defaultHeaders,
       ),
     );
+
+    if (httpClientAdapter != null) {
+      dio.httpClientAdapter = httpClientAdapter;
+    }
 
     dio.interceptors.addAll([
       AuthInterceptor(

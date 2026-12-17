@@ -9,6 +9,48 @@ part of 'notice_board_provider.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 
+@ProviderFor(noticeNetworkCaller)
+final noticeNetworkCallerProvider = NoticeNetworkCallerProvider._();
+
+final class NoticeNetworkCallerProvider
+    extends $FunctionalProvider<NetworkCaller, NetworkCaller, NetworkCaller>
+    with $Provider<NetworkCaller> {
+  NoticeNetworkCallerProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'noticeNetworkCallerProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$noticeNetworkCallerHash();
+
+  @$internal
+  @override
+  $ProviderElement<NetworkCaller> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  NetworkCaller create(Ref ref) {
+    return noticeNetworkCaller(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(NetworkCaller value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<NetworkCaller>(value),
+    );
+  }
+}
+
+String _$noticeNetworkCallerHash() =>
+    r'293c0652d39dbd9693ccdb8e064b947f97f14ad0';
+
 @ProviderFor(noticeRepository)
 final noticeRepositoryProvider = NoticeRepositoryProvider._();
 
@@ -53,7 +95,7 @@ final class NoticeRepositoryProvider
   }
 }
 
-String _$noticeRepositoryHash() => r'663a9340d942cd13d7c1cd2fd2219044acb8c611';
+String _$noticeRepositoryHash() => r'8a2d30965c01d082bdff0e3844373efd231fef2f';
 
 @ProviderFor(NoticeBoard)
 final noticeBoardProvider = NoticeBoardProvider._();
