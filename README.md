@@ -51,3 +51,106 @@ class ClassName extends _$classname{
 
 }
 
+
+
+*** ALL PROMPTS ***
+1 
+
+ Read through the entire project and create the necessary rules, skills, and workflow Markdown files inside the  .agents folder. Also, add  .agents/  to my  .gitignore file.
+
+The goal is to ensure that whenever I provide an image, you can generate pixel-perfect code that matches the design as closely as possible.
+
+Additionally, whenever I assign a task or present a complex problem, you should be able to understand it quickly and solve it efficiently without wasting time, while strictly maintaining the existing code structure, architecture, coding standards, and design patterns.
+
+
+2
+Read the `assessment_brief.pdf` file and create a `prototype.md` file inside my `.agents` folder so that you have a clear understanding of the project I am going to work on.
+
+3.
+Use the `10.ms_app_logo.png` file as my app's brand logo, positioned in the center of the splash screen. Use the `flutter_spinkit` package to display a circular loader at the bottom.
+
+Use your color sense to choose the appropriate SpinKit loader color and scaffold background color. The color palette I am going to use throughout my different screens is:
+
+- `#0891B2`
+- `#E6F6FA`
+- `#0F2530`
+- `#E5484D`
+
+Design the splash screen accordingly, using your color sense to create a visually appealing look.
+
+Finally, navigate to the `notice_board` screen, which I have already created.
+
+[my_rules.md](file;file:///d:/ten_ms_notice_board/.agents/rules/my_rules.md) 
+
+
+4. 
+I don't see anything except the error screen when I start the app. Fix it. I want to see the splash screen first, followed by navigation to the notice board screen.
+
+Fix all the issues perfectly.
+
+5.
+Now the app starts, but I don't see the splash screen contents, such as the app logo or the SpinKit spinner. Instead, I see a blank white screen. Fix the issues perfectly.
+
+6.
+Now the app starts, but I don't see the splash screen contents, such as the app logo or the SpinKit spinner. Instead, I see a blank white screen. Make sure that I can see the app logo and SpinKit spinner properly.
+
+7.
+The problem still persists. If it is caused by the `app_sizer` code, fix that first, but do not compromise responsiveness at all. I must use parameters such as `.h`, `.w`, `.r`, and `.sp` from my responsive file (`app_sizer.dart`).
+
+First, analyze the problem and create a plan before applying the fixes.
+
+8.
+Make the splash screen background transition from dark blue to black using a professional-looking gradient. Choose a SpinKit loader color that complements the app logo and creates a visually appealing contrast with the background. Also, increase the logo size slightly to make it more prominent and visually balanced.
+
+Use your own design judgment and color sense to ensure the splash screen looks modern, elegant, and professional.
+
+9.
+Remove the box shadow behind the app logo on the splash screen.
+
+10. 
+
+Implement a centralized theme and spacing system throughout the application using my existing, currently unused theme-related code.
+
+### Requirements
+
+1. Reuse and refactor my existing `AppTheme`, `AppTextTheme`, `AppBarThemeData`, `AppElevatedButtonTheme`, `AppTextFormFieldTheme`, and `AppColors` classes. Integrate both text themes into their respective `ThemeData` configurations.
+2. Implement complete Light Mode and Dark Mode support using `ThemeData`, `ColorScheme`, and custom theme extensions where appropriate.
+3. I haven't provided many colour specifications, so **use your own colour sense to create professional, modern, and visually consistent Light and Dark themes. First, analyze all existing screens to understand the current UI, design language, and colour requirements before choosing the palettes.**
+4. Create a centralized `AppSpacing` class for all padding, margins, and gaps. Avoid arbitrary spacing values.
+5. Preserve my existing `app_sizer.dart` responsiveness using `.h`, `.w`, `.r`, and `.sp`. Ensure spacing remains responsive.
+6. Apply the theme consistently across all screens and custom widgets inside `core/common`. Never hardcode colours inside individual screens or widgets.
+7. Maintain my existing Flutter Riverpod, Riverpod Annotation, GoRouter, Dio, and Freezed architecture. Do not introduce alternative solutions.
+
+### Important Instructions
+- First analyze the existing screens, project structure, and relevant theme, colour, and responsive files.
+- Plan before implementing.
+- Reuse existing code wherever possible; avoid unnecessary duplication.
+- Do not break existing functionality or responsiveness.
+
+**Goal: A professional, fully centralized, reusable, responsive design system with consistent Light Mode and Dark Mode support.**
+
+[my_rules.md](file;file:///d%3A/ten_ms_notice_board/.agents/rules/my_rules.md) 
+
+
+
+
+11.
+Make these screens that look exactly like the uploaded image, ensuring pixel-perfect accuracy. Implement shimmer effects using the `shimmer` package to create skeleton placeholders matching the image. For now, add a fake 5-second delay using a `Duration` object before displaying the actual content.
+
+Match every detail as closely as possible, including font size, font family, width, spacing, colors, padding, margins, and overall layout.
+
+[my_rules.md](file;file:///d%3A/ten_ms_notice_board/.agents/rules/my_rules.md) 
+
+
+12.
+Do not use manually defined providers in the Notice Board provider file. Instead, use `riverpod_annotation` to generate the providers. Fix all related issues properly. Also, check all files for manually defined providers if any and replace them with generated providers.
+
+
+
+13.
+Implement a fake API using Dio MockAdapter, following all the specified endpoints and response formats I provided. Keep notice read states in memory and persist them in local storage so they survive app restarts. Use the provided fictional notice data and ensure that all loading states, filtering, and read-state updates work correctly. Also, maintain my existing folder structure without making unnecessary structural changes. You must use my existing API service-related files from the `services/api_service` folder instead of creating a separate API service or duplicating existing functionality. Ensure that the implementation integrates properly with my existing architecture.
+
+14. 
+Intentionally add a mock delay so that users can understand that the data is being fetched.
+
+
